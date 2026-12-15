@@ -116,12 +116,7 @@ The package includes optional weave-free (solid) Jumper Skirt BaseColor textures
   - PhysBone Components: 22
 
 ■ Terms of Use & Contact
-Full terms are provided in the bundled Terms of Use PDFs (Japanese, English, Korean, Simplified Chinese — based on VN3 License Ver. 1.10). Please be sure to read the full PDF. The Japanese original governs.
-  - Individual Use: Permitted for both commercial and non-commercial purposes.
-  - Legal Entity Use: Please contact the rights holder individually.
-  - Sensitive Expressions: Sexual and violent expressions are permitted (political/religious activities not permitted).
-  - Modification & Redistribution: Personal adjustment/modification is permitted. Redistribution (modified or unmodified) and outsourcing/lending are not permitted.
-  - Special Provisions (Unsupported Avatars): When using this item on an unsupported avatar whose rights holder requires a permission application for clothing sales, please refrain from wearing it or present proof of individual permission from the avatar's rights holder.
+Full terms are provided in the bundled Terms of Use PDFs (Japanese, English, Korean, Simplified Chinese — based on VN3 License Ver. 1.10). Please be sure to read the full PDF before use. The Japanese original governs.
 
 Rights Holder: ＠tei.minae / Contact: fumfum00z2@gmail.com
 Scholavelle User Guide · Rights Holder ＠tei.minae · Updated December 15, 2026
