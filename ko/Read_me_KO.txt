@@ -9,8 +9,14 @@
   2. 사용하는 아바타에 대응하는 unitypackage를 임포트합니다.
   3. 아래 「아바타별 설정」을 확인하여 소체의 힐 셰이프키 및 비표시 파츠(웬디의 Clothes_chest, 밀티나의 (Wear bra)Breasts_Cow = 0 등)를 사전에 설정합니다.
   4. Assets/Scholavelle_(아바타명)/Prefabs/ColorVariants/에서 원하는 색상의 Prefab(전 26색)을 1개만 선택해 아바타 바로 아래에 배치합니다. 여러 색상을 동시에 배치하지 마세요.
-  5. 촬영용 눈·바람·하얀 입김 기믹을 사용할 경우, 동봉된 スコラベル_撮影雪 Prefab도 아바타 바로 아래에 배치합니다.
+  5. [선택·별도 Prefab] 촬영용 눈·바람·하얀 입김 기믹을 사용할 경우, 의상 Prefab과 별도로 동봉된 スコラベル_撮影雪 Prefab도 아바타 바로 아래(의상 Prefab 내부가 아닌 나란히)에 추가 배치합니다.
   6. GestureManager 또는 VRChat에서 スコラベル / Scholavelle 전용 메뉴를 엽니다.
+
+  [배치 예시]
+  아바타 본체 (예: Shinano_kisekae)
+  ├─ Armature
+  ├─ 01_オブシディアン   ← 의상 Prefab (필수·1색만)
+  └─ スコラベル_撮影雪    ← 촬영 기믹 Prefab (사용할 경우에만 추가)
 GestureManager는 Unity 내부 동작 확인용 도구이며 필수 구성요소는 아닙니다. 통굽 로퍼용 바닥 높이 보정(MA Floor Adjuster)과 광원 통일(Anchor Override)은 모든 의상 Prefab에 기본 설정되어 있습니다.
 
 ■ 전 26색 컬러 바리에이션
@@ -89,7 +95,10 @@ GestureManager는 Unity 내부 동작 확인용 도구이며 필수 구성요소
 스타일·소품 ON/OFF·의상 조정 파라미터는 VRChat에 저장(Saved)됩니다. 촬영 눈·바람·입김은 촬영용 이펙트이므로 월드 이동 시 자동 초기화(Saved=OFF)됩니다.
 
 ■ 촬영 눈·바람·하얀 입김 기믹
-동봉된 スコラベル_撮影雪 Prefab을 아바타 바로 아래에 배치하면, Modular Avatar와 동봉 NDMF 플러그인(ScholavellePhotoWind)이 메뉴와 애니메이션을 자동 구성합니다.
+※ 의상 Prefab과 별도로「スコラベル_撮影雪」Prefab의 수동 추가가 필요합니다.
+  1. 먼저 의상 Prefab(예: 01_オブシディアン)을 아바타 바로 아래에 배치합니다.
+  2. 이어서 동봉된 スコラベル_撮影雪 Prefab을 의상 Prefab 내부가 아닌 같은 아바타 바로 아래에 나란히 배치합니다.
+  3. Modular Avatar와 동봉 NDMF 플러그인(ScholavellePhotoWind)이 자동으로 통합하여 スコラベル / Scholavelle → 撮影雪 메뉴를 사용할 수 있게 됩니다.
   - 가루눈·전경 보케(Snowfall / Bokeh): 雪を降らせる / Snowfall로 섬세한 가루눈을 내리고, 前ぼけを追加 / Bokeh를 켜면 인물 촬영에 어울리는 전경 보케 눈을 겹칠 수 있습니다.
   - 바람 기믹(Wind / Wind Dir): 風を吹かせる를 ON하고 風向き・強さ(2축 퍼펫)를 조작하면 눈의 궤적뿐 아니라 스커트 자락·머플러·베레모 리본/참·가슴 리본·헤어 PhysBone까지 바람 방향에 맞춰 함께 흩날립니다.
   - 하얀 입김(Breath): 白い吐息 / Breath를 ON하면 입가 부근(SCR_WhiteBreath)에서 부드러운 하얀 입김 파티클이 주기적으로 피어오릅니다.

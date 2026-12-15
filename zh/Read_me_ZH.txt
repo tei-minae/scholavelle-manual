@@ -9,8 +9,14 @@ Scholavelle 使用说明书
   2. 导入与您使用的模型对应的 unitypackage。
   3. 查看下方「各模型设置」，提前调整素体的高跟形态键或隐藏指定部件（如 Wendy 的 Clothes_chest、Milltina 的 (Wear bra)Breasts_Cow = 0 等）。
   4. 在 Assets/Scholavelle_（模型名）/Prefabs/ColorVariants/ 中选择1个喜欢的配色 Prefab（共26色），直接拖放到模型根节点下方。请勿同时放置多个配色。
-  5. 如需使用摄影用降雪、风力与白色哈气机关，请同时将附带的 スコラベル_撮影雪 Prefab 放置到模型根节点下方。
+  5. 【可选·独立 Prefab】如需使用摄影用降雪、风力与白色哈气机关，需在服装 Prefab 之外，额外将附带的 スコラベル_撮影雪 Prefab 并列放置到模型根节点下方（不要放进服装 Prefab 内部）。
   6. 在 GestureManager 或 VRChat 中打开 スコラベル / Scholavelle 专用菜单即可操作。
+
+  [层级示例]
+  模型根节点（例: Shinano_kisekae）
+  ├─ Armature
+  ├─ 01_オブシディアン   ← 服装 Prefab（必需，仅放1色）
+  └─ スコラベル_撮影雪    ← 摄影机关 Prefab（需要时额外添加）
 GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插件。厚底乐福鞋的地面高度校准（MA Floor Adjuster）与光照统一（Anchor Override）已在所有服装 Prefab 中预设完成。
 
 ■ 全26种配色一览
@@ -89,7 +95,10 @@ GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插�
 穿搭风格、饰品开关与版型微调参数均会在 VRChat 中保存（Saved）。降雪、风力与白气为摄影特效，切换世界时会自动重置（Saved=OFF）。
 
 ■ 摄影降雪·风力·白色哈气机关
-只需将附带的 スコラベル_撮影雪 Prefab 放置在模型根节点下方，Modular Avatar 与附带的 NDMF 插件（ScholavellePhotoWind）便会自动生成菜单与动画。
+※ 需在服装 Prefab 之外单独手动添加「スコラベル_撮影雪」Prefab。
+  1. 先将所选配色的服装 Prefab（例: 01_オブシディアン）拖放到模型根节点下方。
+  2. 接着将附带的独立 スコラベル_撮影雪 Prefab 与服装 Prefab 并列拖放到同一模型根节点下方（勿放进服装内部）。
+  3. Modular Avatar 与附带的 NDMF 插件（ScholavellePhotoWind）会自动构建菜单与动画，添加 スコラベル / Scholavelle → 撮影雪。
   - 细雪与前景虚化雪（Snowfall / Bokeh）: 开启 雪を降らせる / Snowfall 即可飘落细腻粉雪；再开启 前ぼけを追加 / Bokeh 可叠加富有镜头感的前景虚化雪花。
   - 联动风力机关（Wind / Wind Dir）: 开启 風を吹かせる 并操作 風向き・強さ（双轴控制），不仅会改变雪花飘落方向，还会同步吹动裙摆、围巾、贝雷帽蝴蝶结/挂饰、领结及头发 PhysBone。
   - 白色哈气（Breath）: 开启 白い吐息 / Breath 后，口鼻附近（SCR_WhiteBreath）会周期性飘出柔和的白色冬日哈气。
