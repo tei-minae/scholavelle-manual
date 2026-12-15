@@ -8,19 +8,19 @@
   1. VCC의 VRChat 아바타용 Unity 프로젝트에 Modular Avatar와 lilToon을 먼저 설치합니다.
   2. 사용하는 아바타에 대응하는 unitypackage를 임포트합니다.
   3. 아래 「아바타별 설정」을 확인하여 소체의 힐 셰이프키 및 비표시 파츠(웬디의 Clothes_chest, 밀티나의 (Wear bra)Breasts_Cow = 0 등)를 사전에 설정합니다.
-  4. 기본 색상인 Assets/Scholavelle_(아바타명)/Prefabs/01_オブシディアン.prefab 또는 나머지 25색이 들어 있는 Prefabs/ColorVariants/(02~26)에서 원하는 색상의 Prefab을 1개만 선택해 아바타 바로 아래에 배치합니다. 여러 색상을 동시에 배치하지 마세요.
-  5. [선택·별도 Prefab] 촬영용 눈·바람·하얀 입김 기믹을 사용할 경우, 의상 Prefab과 별도로 Assets/Scholavelle_(아바타명)/Prefabs/スコラベル_撮影雪.prefab 도 아바타 바로 아래(의상 Prefab 내부가 아닌 나란히)에 추가 배치합니다.
+  4. 기본 색상인 Assets/Scholavelle_(아바타명)/Prefabs/01_Obsidian.prefab 또는 나머지 25색이 들어 있는 Prefabs/ColorVariants/(02~26)에서 원하는 색상의 Prefab을 1개만 선택해 아바타 바로 아래에 배치합니다. 여러 색상을 동시에 배치하지 마세요.
+  5. [선택·별도 Prefab] 촬영용 눈·바람·하얀 입김 기믹을 사용할 경우, 의상 Prefab과 별도로 Assets/Scholavelle_(아바타명)/Prefabs/Scholavelle_PhotoSnow.prefab 도 아바타 바로 아래(의상 Prefab 내부가 아닌 나란히)에 추가 배치합니다.
   6. GestureManager 또는 VRChat에서 スコラベル / Scholavelle 전용 메뉴를 엽니다.
 
   [배치 예시]
   아바타 본체 (예: Shinano_kisekae)
   ├─ Armature
-  ├─ 01_オブシディアン   ← 의상 Prefab (필수·1색만)
-  └─ スコラベル_撮影雪    ← 촬영 기믹 Prefab (사용할 경우에만 추가)
+  ├─ 01_Obsidian           ← 의상 Prefab (필수·1색만)
+  └─ Scholavelle_PhotoSnow ← 촬영 기믹 Prefab (사용할 경우에만 추가)
 GestureManager는 Unity 내부 동작 확인용 도구이며 필수 구성요소는 아닙니다. 통굽 로퍼용 바닥 높이 보정(MA Floor Adjuster)과 광원 통일(Anchor Override)은 모든 의상 Prefab에 기본 설정되어 있습니다.
 
 ■ 전 26색 컬러 바리에이션
-전 10아바타 버전 모두에 아래 전 26색 Prefab이 포함되어 있습니다. Prefabs/01_オブシディアン.prefab을 기준으로, 02~26은 Prefabs/ColorVariants/ 폴더 안에 머티리얼 차이만 적용된 Prefab Variant로 수록되어 있습니다.
+전 10아바타 버전 모두에 아래 전 26색 Prefab이 포함되어 있습니다. Prefabs/01_Obsidian.prefab을 기준으로, 02~26은 Prefabs/ColorVariants/ 폴더 안에 머티리얼 차이만 적용된 Prefab Variant로 수록되어 있습니다.
   01: Obsidian (옵시디언)  |  화이트 (흰색)
   02: Iris (아이리스)  |  화이트 (흰색)
   03: Charcoal (차콜)  |  블랙 (차콜)
@@ -87,7 +87,7 @@ GestureManager는 Unity 내부 동작 확인용 도구이며 필수 구성요소
   [衣装調整 / Adjust] ブラウス袖 / Blouse Slim (SCR_Blouse_SleeveSlim / 라디얼): 블라우스 소매 폭을 슬림하게 조정합니다.
   [衣装調整 / Adjust] バッグ内側 / Bag In (SCR_Bag_IN / 라디얼): 가방 본체와 스트랩을 몸 안쪽으로 가깝게 조정합니다.
   [衣装調整 / Adjust] バッグ角度 / Bag Angle (SCR_Bag_Angle / 라디얼): 가방의 기울기 각도를 미세 조정합니다.
-  [撮影雪] 雪を降らせる / Snowfall (SKR_PhotoSnow_On / 토글): 주변에 가루눈 파티클을 내리게 합니다(スコラベル_撮影雪 배치 시).
+  [撮影雪] 雪を降らせる / Snowfall (SKR_PhotoSnow_On / 토글): 주변에 가루눈 파티클을 내리게 합니다(Scholavelle_PhotoSnow 배치 시).
   [撮影雪] 前ぼけを追加 / Bokeh (SKR_PhotoSnow_Bokeh / 토글): 카메라 앞쪽에 보케 느낌의 눈 파티클을 추가합니다.
   [撮影雪] 風を吹かせる (SCR_PhotoWind_On / 토글): 눈송이와 의상·헤어의 흔들림 본을 바람에 날리게 합니다.
   [撮影雪] 風向き・強さ (SCR_PhotoWind_X / Z / 2축 퍼펫): 2축 퍼펫으로 바람 방향(좌우·앞뒤)과 세기를 자유롭게 조작합니다.
@@ -95,14 +95,14 @@ GestureManager는 Unity 내부 동작 확인용 도구이며 필수 구성요소
 스타일·소품 ON/OFF·의상 조정 파라미터는 VRChat에 저장(Saved)됩니다. 촬영 눈·바람·입김은 촬영용 이펙트이므로 월드 이동 시 자동 초기화(Saved=OFF)됩니다.
 
 ■ 촬영 눈·바람·하얀 입김 기믹
-※ 의상 Prefab과 별도로「スコラベル_撮影雪」Prefab의 수동 추가가 필요합니다.
-  1. 먼저 의상 Prefab(예: 01_オブシディアン)을 아바타 바로 아래에 배치합니다.
-  2. 이어서 Assets/Scholavelle_(아바타명)/Prefabs/スコラベル_撮影雪.prefab 을 의상 Prefab 내부가 아닌 같은 아바타 바로 아래에 나란히 배치합니다.
+※ 의상 Prefab과 별도로「Scholavelle_PhotoSnow」Prefab의 수동 추가가 필요합니다.
+  1. 먼저 의상 Prefab(예: 01_Obsidian)을 아바타 바로 아래에 배치합니다.
+  2. 이어서 Assets/Scholavelle_(아바타명)/Prefabs/Scholavelle_PhotoSnow.prefab 을 의상 Prefab 내부가 아닌 같은 아바타 바로 아래에 나란히 배치합니다.
   3. Modular Avatar와 동봉 NDMF 플러그인(ScholavellePhotoWind)이 자동으로 통합하여 スコラベル / Scholavelle → 撮影雪 메뉴를 사용할 수 있게 됩니다.
   - 가루눈·전경 보케(Snowfall / Bokeh): 雪を降らせる / Snowfall로 섬세한 가루눈을 내리고, 前ぼけを追加 / Bokeh를 켜면 인물 촬영에 어울리는 전경 보케 눈을 겹칠 수 있습니다.
   - 바람 기믹(Wind / Wind Dir): 風を吹かせる를 ON하고 風向き・強さ(2축 퍼펫)를 조작하면 눈의 궤적뿐 아니라 스커트 자락·머플러·베레모 리본/참·가슴 리본·헤어 PhysBone까지 바람 방향에 맞춰 함께 흩날립니다.
   - 하얀 입김(Breath): 白い吐息 / Breath를 ON하면 입가 부근(SCR_WhiteBreath)에서 부드러운 하얀 입김 파티클이 주기적으로 피어오릅니다.
-  - 경량화 및 미사용 시 안내: 촬영 기믹이 필요 없거나 업로드 용량·성능을 절약하고 싶을 때는 スコラベル_撮影雪 Prefab을 배치하지 않고(또는 EditorOnly 처리) 업로드해 주세요. 의상 본체만으로도 정상 작동합니다.
+  - 경량화 및 미사용 시 안내: 촬영 기믹이 필요 없거나 업로드 용량·성능을 절약하고 싶을 때는 Scholavelle_PhotoSnow Prefab을 배치하지 않고(또는 EditorOnly 처리) 업로드해 주세요. 의상 본체만으로도 정상 작동합니다.
 
 ■ 바닥 보정·물리(PhysBone)·광원 설정
   - MA Floor Adjuster (바닥 높이 자동 보정): 통굽 로퍼 높이에 맞춰 전 10아바타 의상 Prefab에 MA_FloorAdjuster가 기본 배치되어 있습니다. 발이 바닥에 파묻히거나 뜨는 현상을 방지합니다. 다른 신발·기믹의 바닥 보정과 충돌할 경우 의상 측 MA_FloorAdjuster를 비활성화해 주세요.

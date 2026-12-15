@@ -8,19 +8,19 @@ Includes accessory toggles, 8 silhouette fine-tuning sliders, plus photography g
   1. Install Modular Avatar and lilToon into your VCC VRChat Avatar Unity project first.
   2. Import the unitypackage matching your avatar.
   3. Check Per-Avatar Settings below and configure any required body heel blendshapes or hidden meshes (e.g., Wendy's Clothes_chest, Milltina's (Wear bra)Breasts_Cow = 0).
-  4. Choose one color prefab—either the standard Assets/Scholavelle_<Avatar>/Prefabs/01_オブシディアン.prefab or one of the 25 variants (02–26) in Prefabs/ColorVariants/—and drop it directly under your avatar root. Do not place multiple color variants at once.
-  5. [Optional Separate Prefab] If you want the photography snow, wind, and white breath gimmicks, also drop Assets/Scholavelle_<Avatar>/Prefabs/スコラベル_撮影雪.prefab directly under your avatar root (side-by-side, not nested inside the outfit prefab).
+  4. Choose one color prefab—either the standard Assets/Scholavelle_<Avatar>/Prefabs/01_Obsidian.prefab or one of the 25 variants (02–26) in Prefabs/ColorVariants/—and drop it directly under your avatar root. Do not place multiple color variants at once.
+  5. [Optional Separate Prefab] If you want the photography snow, wind, and white breath gimmicks, also drop Assets/Scholavelle_<Avatar>/Prefabs/Scholavelle_PhotoSnow.prefab directly under your avatar root (side-by-side, not nested inside the outfit prefab).
   6. Open the スコラベル / Scholavelle menu in GestureManager or VRChat.
 
   [Hierarchy Example]
   Avatar Root (e.g. Shinano_kisekae)
   ├─ Armature
-  ├─ 01_オブシディアン   <- Outfit Prefab (Required, 1 color only)
-  └─ スコラベル_撮影雪    <- Photo Gimmick Prefab (Optional add-on)
+  ├─ 01_Obsidian           <- Outfit Prefab (Required, 1 color only)
+  └─ Scholavelle_PhotoSnow <- Photo Gimmick Prefab (Optional add-on)
 GestureManager is only for testing inside Unity and is not required to use the outfit. Platform loafer floor alignment (MA Floor Adjuster) and unified lighting (Anchor Override) are pre-configured in every outfit prefab.
 
 ■ 26 Color Variations
-All 10 avatar versions include the following 26 color prefabs. Prefabs/01_オブシディアン.prefab (Obsidian) is the base prefab, while 02–26 are lightweight Prefab Variants inside Prefabs/ColorVariants/.
+All 10 avatar versions include the following 26 color prefabs. Prefabs/01_Obsidian.prefab (Obsidian) is the base prefab, while 02–26 are lightweight Prefab Variants inside Prefabs/ColorVariants/.
   01: Obsidian  |  White
   02: Iris  |  White
   03: Charcoal  |  Black (Charcoal)
@@ -87,7 +87,7 @@ Socks are matched to each palette using White or three Black shades (Deep / Char
   [衣装調整 / Adjust] ブラウス袖 / Blouse Slim (SCR_Blouse_SleeveSlim / Radial): Slims down the blouse sleeves.
   [衣装調整 / Adjust] バッグ内側 / Bag In (SCR_Bag_IN / Radial): Pulls the satchel bag and strap closer to the body.
   [衣装調整 / Adjust] バッグ角度 / Bag Angle (SCR_Bag_Angle / Radial): Fine-tunes the tilt angle of the satchel bag.
-  [撮影雪 (Photo Snow)] 雪を降らせる / Snowfall (SKR_PhotoSnow_On / Toggle): Emits fine falling powder snow around your avatar (requires スコラベル_撮影雪).
+  [撮影雪 (Photo Snow)] 雪を降らせる / Snowfall (SKR_PhotoSnow_On / Toggle): Emits fine falling powder snow around your avatar (requires Scholavelle_PhotoSnow).
   [撮影雪 (Photo Snow)] 前ぼけを追加 / Bokeh (SKR_PhotoSnow_Bokeh / Toggle): Adds soft foreground bokeh snow particles for portrait photography.
   [撮影雪 (Photo Snow)] 風を吹かせる (Wind) (SCR_PhotoWind_On / Toggle): Enables wind affecting snow particles as well as outfit & hair PhysBones.
   [撮影雪 (Photo Snow)] 風向き・強さ (Wind Dir) (SCR_PhotoWind_X / Z / 2-Axis Puppet): Controls horizontal/forward wind direction and strength.
@@ -95,14 +95,14 @@ Socks are matched to each palette using White or three Black shades (Deep / Char
 Style, Items, and Adjust parameters are Saved across worlds. Snow, Wind, and White Breath are photography effects and reset automatically (Saved=OFF).
 
 ■ Photography Gimmicks (Snow, Wind & White Breath)
-*Requires manually adding the separate スコラベル_撮影雪 prefab in addition to the outfit prefab.
-  1. First, place your chosen outfit prefab (e.g. 01_オブシディアン) directly under your avatar root.
-  2. Next, place Assets/Scholavelle_<Avatar>/Prefabs/スコラベル_撮影雪.prefab directly under the same avatar root (do not nest inside the outfit prefab).
+*Requires manually adding the separate Scholavelle_PhotoSnow prefab in addition to the outfit prefab.
+  1. First, place your chosen outfit prefab (e.g. 01_Obsidian) directly under your avatar root.
+  2. Next, place Assets/Scholavelle_<Avatar>/Prefabs/Scholavelle_PhotoSnow.prefab directly under the same avatar root (do not nest inside the outfit prefab).
   3. Modular Avatar and the bundled NDMF plugin (ScholavellePhotoWind) automatically build the animations and add スコラベル / Scholavelle -> 撮影雪.
   - Snowfall & Foreground Bokeh: Turn on 雪を降らせる / Snowfall for fine falling snow, and add 前ぼけを追加 / Bokeh for cinematic foreground bokeh snow in photos.
   - PhysBone-Linked Wind: Enable 風を吹かせる and steer 風向き・強さ (2-Axis Puppet) to blow not only the snow particles, but also skirt hems, scarf, beret bow/charm, neck ribbon, and hair PhysBones in sync.
   - White Breath: Toggle 白い吐息 / Breath to emit periodic warm white mist near the mouth (SCR_WhiteBreath).
-  - Optimization Tip: If you do not need photography effects or want a lighter upload, simply omit (or mark EditorOnly) the スコラベル_撮影雪 prefab. The outfit works completely standalone.
+  - Optimization Tip: If you do not need photography effects or want a lighter upload, simply omit (or mark EditorOnly) the Scholavelle_PhotoSnow prefab. The outfit works completely standalone.
 
 ■ Floor Alignment, Physics & Lighting
   - MA Floor Adjuster: Each of the 10 avatar prefabs includes a calibrated MA_FloorAdjuster matching the platform loafer sole height so feet sit cleanly on the floor. Disable MA_FloorAdjuster if combining with another floor-adjustment gimmick.

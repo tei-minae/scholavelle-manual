@@ -8,19 +8,19 @@ Scholavelle 使用说明书
   1. 在 VCC 的 VRChat 模型 Unity 工程中，先安装 Modular Avatar 与 lilToon。
   2. 导入与您使用的模型对应的 unitypackage。
   3. 查看下方「各模型设置」，提前调整素体的高跟形态键或隐藏指定部件（如 Wendy 的 Clothes_chest、Milltina 的 (Wear bra)Breasts_Cow = 0 等）。
-  4. 从默认配色 Assets/Scholavelle_（模型名）/Prefabs/01_オブシディアン.prefab，或存放其余25色（02～26）的 Prefabs/ColorVariants/ 中选择1个喜欢的配色 Prefab，直接拖放到模型根节点下方。请勿同时放置多个配色。
-  5. 【可选·独立 Prefab】如需使用摄影用降雪、风力与白色哈气机关，需在服装 Prefab 之外，额外将 Assets/Scholavelle_（模型名）/Prefabs/スコラベル_撮影雪.prefab 并列放置到模型根节点下方（不要放进服装 Prefab 内部）。
+  4. 从默认配色 Assets/Scholavelle_（模型名）/Prefabs/01_Obsidian.prefab，或存放其余25色（02～26）的 Prefabs/ColorVariants/ 中选择1个喜欢的配色 Prefab，直接拖放到模型根节点下方。请勿同时放置多个配色。
+  5. 【可选·独立 Prefab】如需使用摄影用降雪、风力与白色哈气机关，需在服装 Prefab 之外，额外将 Assets/Scholavelle_（模型名）/Prefabs/Scholavelle_PhotoSnow.prefab 并列放置到模型根节点下方（不要放进服装 Prefab 内部）。
   6. 在 GestureManager 或 VRChat 中打开 スコラベル / Scholavelle 专用菜单即可操作。
 
   [层级示例]
   模型根节点（例: Shinano_kisekae）
   ├─ Armature
-  ├─ 01_オブシディアン   ← 服装 Prefab（必需，仅放1色）
-  └─ スコラベル_撮影雪    ← 摄影机关 Prefab（需要时额外添加）
+  ├─ 01_Obsidian           ← 服装 Prefab（必需，仅放1色）
+  └─ Scholavelle_PhotoSnow ← 摄影机关 Prefab（需要时额外添加）
 GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插件。厚底乐福鞋的地面高度校准（MA Floor Adjuster）与光照统一（Anchor Override）已在所有服装 Prefab 中预设完成。
 
 ■ 全26种配色一览
-全10款模型版本均包含以下全部26种配色的 Prefab。以 Prefabs/01_オブシディアン.prefab 为基准，02～26 作为仅替换材质的 Prefab Variant 收录在 Prefabs/ColorVariants/ 文件夹内。
+全10款模型版本均包含以下全部26种配色的 Prefab。以 Prefabs/01_Obsidian.prefab 为基准，02～26 作为仅替换材质的 Prefab Variant 收录在 Prefabs/ColorVariants/ 文件夹内。
   01: Obsidian (黑曜石)  |  白色
   02: Iris (鸢尾紫)  |  白色
   03: Charcoal (炭灰)  |  黑色（炭黑）
@@ -87,7 +87,7 @@ GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插�
   [衣装調整 / Adjust] ブラウス袖 / Blouse Slim (SCR_Blouse_SleeveSlim / 滑块): 收窄衬衫衣袖宽度。
   [衣装調整 / Adjust] バッグ内側 / Bag In (SCR_Bag_IN / 滑块): 将包体与肩带向身体内侧微调。
   [衣装調整 / Adjust] バッグ角度 / Bag Angle (SCR_Bag_Angle / 滑块): 微调斜挎包的倾斜角度。
-  [撮影雪（摄影降雪）] 雪を降らせる / Snowfall (SKR_PhotoSnow_On / 开关): 在角色周围飘落细雪粒子（需放置 スコラベル_撮影雪）。
+  [撮影雪（摄影降雪）] 雪を降らせる / Snowfall (SKR_PhotoSnow_On / 开关): 在角色周围飘落细雪粒子（需放置 Scholavelle_PhotoSnow）。
   [撮影雪（摄影降雪）] 前ぼけを追加 / Bokeh (SKR_PhotoSnow_Bokeh / 开关): 在镜头前方叠加虚化雪花粒子，增强人像氛围感。
   [撮影雪（摄影降雪）] 風を吹かせる（风力） (SCR_PhotoWind_On / 开关): 开启风力效果，联动吹动雪花及服装/头发物理骨骼。
   [撮影雪（摄影降雪）] 風向き・強さ（风向与风力） (SCR_PhotoWind_X / Z / 双轴控制): 通过双轴面板自由调节风的方向（左右/前后）与强弱。
@@ -95,14 +95,14 @@ GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插�
 穿搭风格、饰品开关与版型微调参数均会在 VRChat 中保存（Saved）。降雪、风力与白气为摄影特效，切换世界时会自动重置（Saved=OFF）。
 
 ■ 摄影降雪·风力·白色哈气机关
-※ 需在服装 Prefab 之外单独手动添加「スコラベル_撮影雪」Prefab。
-  1. 先将所选配色的服装 Prefab（例: 01_オブシディアン）拖放到模型根节点下方。
-  2. 接着将 Assets/Scholavelle_（模型名）/Prefabs/スコラベル_撮影雪.prefab 与服装 Prefab 并列拖放到同一模型根节点下方（勿放进服装内部）。
+※ 需在服装 Prefab 之外单独手动添加「Scholavelle_PhotoSnow」Prefab。
+  1. 先将所选配色的服装 Prefab（例: 01_Obsidian）拖放到模型根节点下方。
+  2. 接着将 Assets/Scholavelle_（模型名）/Prefabs/Scholavelle_PhotoSnow.prefab 与服装 Prefab 并列拖放到同一模型根节点下方（勿放进服装内部）。
   3. Modular Avatar 与附带的 NDMF 插件（ScholavellePhotoWind）会自动构建菜单与动画，添加 スコラベル / Scholavelle → 撮影雪。
   - 细雪与前景虚化雪（Snowfall / Bokeh）: 开启 雪を降らせる / Snowfall 即可飘落细腻粉雪；再开启 前ぼけを追加 / Bokeh 可叠加富有镜头感的前景虚化雪花。
   - 联动风力机关（Wind / Wind Dir）: 开启 風を吹かせる 并操作 風向き・強さ（双轴控制），不仅会改变雪花飘落方向，还会同步吹动裙摆、围巾、贝雷帽蝴蝶结/挂饰、领结及头发 PhysBone。
   - 白色哈气（Breath）: 开启 白い吐息 / Breath 后，口鼻附近（SCR_WhiteBreath）会周期性飘出柔和的白色冬日哈气。
-  - 轻量化提示: 如不需要摄影特效或希望减小上传体积，可不放置（或设为 EditorOnly）スコラベル_撮影雪 Prefab，服装本体可独立正常运行。
+  - 轻量化提示: 如不需要摄影特效或希望减小上传体积，可不放置（或设为 EditorOnly）Scholavelle_PhotoSnow Prefab，服装本体可独立正常运行。
 
 ■ 地面校准·物理（PhysBone）·光照设置
   - MA Floor Adjuster（地面高度自动校准）: 已根据厚底乐福鞋高度为全10款模型的服装 Prefab 预设 MA_FloorAdjuster，防止双脚陷入地面或悬空。如与其他鞋履/地面校准机关同时使用，可禁用服装内的 MA_FloorAdjuster。

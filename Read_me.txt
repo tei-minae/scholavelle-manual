@@ -8,19 +8,19 @@
   1. VCCのVRChatアバター用Unity Projectに、Modular Avatar と lilToon を先に導入します。
   2. 使用するアバターに対応した unitypackage をインポートします。
   3. 下の「アバター別の設定」を確認し、素体側のヒール用シェイプキーや非表示パーツ（ウェンディの Clothes_chest、ミルティナの (Wear bra)Breasts_Cow = 0 等）を事前に設定します。
-  4. 標準カラーの Assets/Scholavelle_（アバター名）/Prefabs/01_オブシディアン.prefab、または他25色が入った Prefabs/ColorVariants/（02〜26）から好みの色のPrefabを 1つだけ 選び、アバター直下へ配置します。色違いを同時に複数配置しないでください。
-  5. 【任意・別Prefab】撮影用の雪・風・白い吐息ギミックを使う場合は、衣装Prefabとは別に Assets/Scholavelle_（アバター名）/Prefabs/スコラベル_撮影雪.prefab もアバター直下（衣装Prefabの中ではなく並べて）へ配置します。
+  4. 標準カラーの Assets/Scholavelle_（アバター名）/Prefabs/01_Obsidian.prefab、または他25色が入った Prefabs/ColorVariants/（02〜26）から好みの色のPrefabを 1つだけ 選び、アバター直下へ配置します。色違いを同時に複数配置しないでください。
+  5. 【任意・別Prefab】撮影用の雪・風・白い吐息ギミックを使う場合は、衣装Prefabとは別に Assets/Scholavelle_（アバター名）/Prefabs/Scholavelle_PhotoSnow.prefab もアバター直下（衣装Prefabの中ではなく並べて）へ配置します。
   6. GestureManagerまたはVRChatで、スコラベル / Scholavelle の専用メニューを開きます。
 
   [配置例]
   アバター本体（例: Shinano_kisekae）
   ├─ Armature
-  ├─ 01_オブシディアン   ← 衣装Prefab（必須・1色のみ）
-  └─ スコラベル_撮影雪    ← 撮影ギミックPrefab（使いたい場合のみ追加）
+  ├─ 01_Obsidian           ← 衣装Prefab（必須・1色のみ）
+  └─ Scholavelle_PhotoSnow ← 撮影ギミックPrefab（使いたい場合のみ追加）
 GestureManagerはUnity内での動作確認用です。衣装を使用するための必須ツールではありません。厚底ローファーの床合わせ（MA Floor Adjuster）とライティング統一（Anchor Override）は各衣装Prefabにあらかじめ設定されています。
 
 ■ 全26色のカラーバリエーション
-全10アバター版それぞれに、以下の 全26色 のPrefabを同梱しています。Prefabs/01_オブシディアン.prefab を基準とし、02〜26 は Prefabs/ColorVariants/ 内にマテリアル差分のみの Prefab Variant として収録しています。
+全10アバター版それぞれに、以下の 全26色 のPrefabを同梱しています。Prefabs/01_Obsidian.prefab を基準とし、02〜26 は Prefabs/ColorVariants/ 内にマテリアル差分のみの Prefab Variant として収録しています。
   01: オブシディアン  |  ホワイト（白）
   02: アイリス  |  ホワイト（白）
   03: チャコール  |  ブラック（チャコール）
@@ -87,7 +87,7 @@ GestureManagerはUnity内での動作確認用です。衣装を使用するた�
   [衣装調整 / Adjust] ブラウス袖 / Blouse Slim (SCR_Blouse_SleeveSlim / ラジアル): ブラウスの袖幅を細めに調整します。
   [衣装調整 / Adjust] バッグ内側 / Bag In (SCR_Bag_IN / ラジアル): バッグ本体と肩帯を体の内側寄りへ調整します。
   [衣装調整 / Adjust] バッグ角度 / Bag Angle (SCR_Bag_Angle / ラジアル): バッグの傾き角度を微調整します。
-  [撮影雪] 雪を降らせる / Snowfall (SKR_PhotoSnow_On / トグル): 周囲に粉雪パーティクルを降らせます（スコラベル_撮影雪 配置時）。
+  [撮影雪] 雪を降らせる / Snowfall (SKR_PhotoSnow_On / トグル): 周囲に粉雪パーティクルを降らせます（Scholavelle_PhotoSnow 配置時）。
   [撮影雪] 前ぼけを追加 / Bokeh (SKR_PhotoSnow_Bokeh / トグル): カメラ手前にボケ感のある雪パーティクルを追加します。
   [撮影雪] 風を吹かせる (SCR_PhotoWind_On / トグル): 雪粒と衣装・髪の揺れボーンを風になびかせます。
   [撮影雪] 風向き・強さ (SCR_PhotoWind_X / Z / 2軸パペット): 2軸パペットで風の方向（左右・前後）と強さを自在に操作します。
@@ -95,14 +95,14 @@ GestureManagerはUnity内での動作確認用です。衣装を使用するた�
 着こなし・小物オンオフ・衣装調整のパラメータはVRChat側で保存（Saved）されます。撮影雪・風・白い吐息は撮影用エフェクトのため、ワールド移動時に自動リセット（Saved=OFF）される設定です。
 
 ■ 撮影雪・風・白い吐息ギミック
-※衣装Prefabとは別に「スコラベル_撮影雪」Prefabの手動追加が必要です。
-  1. 先に衣装Prefab（例: 01_オブシディアン）をアバター直下へ配置します。
-  2. 続けて、Assets/Scholavelle_（アバター名）/Prefabs/スコラベル_撮影雪.prefab を衣装Prefabの中ではなく、同じアバター直下へ並べて配置します。
+※衣装Prefabとは別に「Scholavelle_PhotoSnow」Prefabの手動追加が必要です。
+  1. 先に衣装Prefab（例: 01_Obsidian）をアバター直下へ配置します。
+  2. 続けて、Assets/Scholavelle_（アバター名）/Prefabs/Scholavelle_PhotoSnow.prefab を衣装Prefabの中ではなく、同じアバター直下へ並べて配置します。
   3. これだけで Modular Avatar と同梱NDMFプラグイン（ScholavellePhotoWind）が自動組み込みを行い、スコラベル / Scholavelle → 撮影雪 が使えるようになります。
   - 粉雪・前ぼけ雪（Snowfall / Bokeh）: 雪を降らせる / Snowfall で繊細な粉雪を降らせ、さらに 前ぼけを追加 / Bokeh をONにするとポートレート撮影映えする手前ボケ雪を重ねられます。
   - 風ギミック（Wind / Wind Dir）: 風を吹かせる をONにし、風向き・強さ（2軸パペット）を動かすと、雪の軌道だけでなくスカート裾・マフラー・ベレー帽のリボン／チャーム・胸リボン・髪の揺れボーンまで連動して風になびきます。
   - 白い吐息（Breath）: 白い吐息 / Breath をONにすると、口元付近（SCR_WhiteBreath）から柔らかな白い吐息パーティクルが周期的に漂います。
-  - 軽量化・オフライン時の注意: 撮影ギミックが不要な場合やアップロード容量・パフォーマンスを抑えたい場合は、スコラベル_撮影雪 Prefab を配置せず（またはEditorOnlyにして）アップロードしてください。衣装本体のみで問題なく動作します。
+  - 軽量化・オフライン時の注意: 撮影ギミックが不要な場合やアップロード容量・パフォーマンスを抑えたい場合は、Scholavelle_PhotoSnow Prefab を配置せず（またはEditorOnlyにして）アップロードしてください。衣装本体のみで問題なく動作します。
 
 ■ 床合わせ・揺れもの・ライティング設定
   - MA Floor Adjuster（床位置の自動補正）: 厚底ローファーに合わせて、全10アバターの衣装Prefab内に MA_FloorAdjuster を事前配置済みです。足を地面にぴったり接地させ、床への沈み込みや浮きを防ぎます。他の靴や別ギミックの床補正と併用する場合は、衣装側の MA_FloorAdjuster を無効化してください。
