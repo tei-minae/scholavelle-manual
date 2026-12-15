@@ -1,0 +1,127 @@
+スコラベル (Scholavelle) 取扱説明書
+================================================
+
+トレンチコート・ジャンパースカート・吊りスカートの3スタイルをラジアルメニューで瞬時に切り替えられる、全10アバター対応・全26色の衣装セットです。
+小物オンオフ・8種のシルエット微調整に加え、撮影向けの降雪・前ぼけ・風（揺れボーン連動）・白い吐息ギミックも同梱しています。
+
+■ 衣装を導入する
+  1. VCCのVRChatアバター用Unity Projectに、Modular Avatar と lilToon を先に導入します。
+  2. 使用するアバターに対応した unitypackage をインポートします。
+  3. 下の「アバター別の設定」を確認し、素体側のヒール用シェイプキーや非表示パーツ（ウェンディの Clothes_chest、ミルティナの (Wear bra)Breasts_Cow = 0 等）を事前に設定します。
+  4. Assets/Scholavelle_（アバター名）/Prefabs/ColorVariants/ から好みの色のPrefab（全26色）を 1つだけ 選び、アバター直下へ配置します。色違いを同時に複数配置しないでください。
+  5. 撮影用の雪・風・白い吐息ギミックを使う場合は、同梱の スコラベル_撮影雪 Prefab もアバター直下へ配置します。
+  6. GestureManagerまたはVRChatで、スコラベル / Scholavelle の専用メニューを開きます。
+GestureManagerはUnity内での動作確認用です。衣装を使用するための必須ツールではありません。厚底ローファーの床合わせ（MA Floor Adjuster）とライティング統一（Anchor Override）は各衣装Prefabにあらかじめ設定されています。
+
+■ 全26色のカラーバリエーション
+全10アバター版それぞれに、以下の 全26色 のPrefabを同梱しています。01_オブシディアン を基準とし、02〜26 はマテリアル差分のみを持つ Prefab Variant 構成です。
+  01: オブシディアン  |  ホワイト（白）
+  02: アイリス  |  ホワイト（白）
+  03: チャコール  |  ブラック（チャコール）
+  04: ウィステリア  |  ブラック（チャコール）
+  05: ローズ  |  ホワイト（白）
+  06: ルージュ  |  ブラック（ジェット）
+  07: ジェイド  |  ホワイト（白）
+  08: フロスト  |  ホワイト（白）
+  09: セージ  |  ホワイト（白）
+  10: リラ  |  ホワイト（白）
+  11: サファイア  |  ブラック（ディープ）
+  12: エメラルド  |  ブラック（ジェット）
+  13: アンバー  |  ブラック（ジェット）
+  14: ボルドー  |  ホワイト（白）
+  15: インク  |  ホワイト（白）
+  16: オリーブ  |  ホワイト（白）
+  17: ガーネット  |  ブラック（ディープ）
+  18: ピーコック  |  ブラック（ディープ）
+  19: アメシスト  |  ブラック（チャコール）
+  20: ラピス  |  ブラック（ディープ）
+  21: スカイ  |  ホワイト（白）
+  22: フォレスト  |  ホワイト（白）
+  23: アプリコット  |  ホワイト（白）
+  24: テラコッタ  |  ブラック（ジェット）
+  25: クランベリー  |  ブラック（ジェット）
+  26: サフラン  |  ブラック（ジェット）
+靴下は各カラーの世界観に合わせてホワイトおよびブラック3階調（Deep / Charcoal / Jet）を割り当てています。お好みで SCR_Socks のマテリアルを他の靴下マテリアル（Assets/Scholavelle/Materials/ 内）へ差し替えることもできます。
+
+■ アバター別の設定と MA Blendshape Sync 対応
+  [しなの (Shinano)] Floor: -10.2 mm | Sync: Breasts_big, Breasts_flat
+    素体側の Toe_heels を 100 に設定してください。胸サイズ（Breasts_big / Breasts_flat）は MA Blendshape Sync で自動連動します。
+  [エク (Eku)] Floor: -15.6 mm | Sync: Breast_big, Breast_big_inside, Breast_inside, Breast_small, Foot_heels
+    素体側の Foot_heels を 100 に設定してください（靴下へ自動同期されます）。素体の Spats は貫通防止のため非表示を推奨します。
+  [ミリアム (Miriam)] Floor: +9.6 mm | Sync: Breast, Foot_heel
+    素体側の Foot_heel を 100 に設定してください。ベレー帽には髪型に合わせた Miriam_hair が初期適用されています。
+  [うらら (Urara)] Floor: -15.4 mm | Sync: Breast_Big, Breast_Small, Toe_Heels
+    素体側の Toe_Heels を 80 に設定してください。ベレー帽には髪型に合わせた urara_hair が初期適用されています。
+  [ラムネ (Ramune)] Floor: -18.4 mm | Sync: Breast_Basis_Inside, Breast_Big, Breast_Big_Inside, Breast_Little, Breast_Middle, Heel_Middle
+    素体側の Heel_Middle を 100 に設定してください。素体標準の Breast_Basis_Inside（初期値100）および各種胸シェイプキーは MA Blendshape Sync で自動連動します。
+  [ウェンディ (Wendy)] Floor: +13.6 mm | Sync: Breasts_big, Breasts_closer, Breasts_flat, Breasts_small, Toe_heels
+    素体側の Toe_heels を 100 にし、素体標準の Clothes_chest を非表示にしてください。Breasts_closer（初期値100）を含む胸シェイプキーは自動連動します。
+  [ショコラ (Chocolat)] Floor: -21.4 mm | Sync: Breasts_big, Breasts_push_up, Breasts_small, Foot_HighHeel
+    素体側の Foot_HighHeel を 100 に設定してください。標準の胸設定（Breasts_small = 75）および各種胸シェイプキーは自動連動します。
+  [ナナセノワール (NanaseNoir)] Floor: -31.9 mm | Sync: 14_Breast_big, 15_Breast_small
+    素体側の Highheels を 55 に設定してください。ベレー帽には髪型に合わせた NanaseNoir_hair が初期適用されています。
+  [ミルティナ (Milltina)] Floor: -17.2 mm | Sync: (No bra)Breasts_Small, (Wear bra)Breasts_Cow, (Wear bra)Breasts_Normal, Foot_heel
+    素体側の Foot_heel を 70 に設定し、(Wear bra)Breasts_Cow を必ず 0 にしてください（初期値100のままだと衣装から貫通します）。ベレー帽には Milltina_hair が初期適用されています。
+  [siusiu (SiuSiu)] Floor: +18.7 mm | Sync: breasts_big, breasts_bra, breasts_bra2, breasts_small, slim_back
+    素体標準の衣装パーツ（Costume_Cloth* 等）を非表示にしてください。ポーズ等で下着や素体が干渉する場合は、素体の shrink_hip_lower2〜4 / shrink_leg_upper1 を調整してください。
+
+■ 専用ラジアルメニューを使う
+  [着こなし / Style] コート / Coat (SCROutfitStyle = 0 / トグル): トレンチコートを羽織った基本スタイルに切り替えます（初期状態）。
+  [着こなし / Style] ジャンスカ / Jumper (SCROutfitStyle = 1 / トグル): コートを脱ぎ、ジャンパースカート姿に切り替えます。バッグ位置も自動最適化されます。
+  [着こなし / Style] 吊りスカート / Suspender (SCROutfitStyle = 2 / トグル): ジャンスカ上身頃を外し、サスペンダー付きの吊りスカートスタイルに切り替えます。
+  [小物・オンオフ / Items] マフラー / Scarf (SCRScarfOn / トグル): マフラーの表示を ON / OFF します（初期値 ON）。
+  [小物・オンオフ / Items] ベレー帽・頭飾り / Beret (SCRHeadAccessoriesOn / トグル): ベレー帽・リボン・チャームの表示を ON / OFF します（初期値 ON）。
+  [小物・オンオフ / Items] ベレー帽耳出し / Beret Back (SCRBeretEarOut / ラジアル): ケモ耳や髪型に合わせてベレー帽の位置を後方へ滑らかにずらします。
+  [小物・オンオフ / Items] バッグ / Bag (SCRBagOn / トグル): サッチェルバッグの表示を ON / OFF します（初期値 ON）。
+  [衣装調整 / Adjust] コート袖細め / Coat Sleeve (SCR_Coat_SleeveSlim / ラジアル): トレンチコートの袖幅を細めに絞ります。
+  [衣装調整 / Adjust] コート腰細め / Coat Waist (SCR_Coat_WaistSlim / ラジアル): トレンチコートのウエストラインを細めに整えます。
+  [衣装調整 / Adjust] コート襟狭め / Coat Collar (SCR_Coat_CollarNarrow / ラジアル): マフラー非着用時などに、コートの襟元を狭く整えます。
+  [衣装調整 / Adjust] マフラー下 / Scarf Down (SCR_Scarf_FrontDown / ラジアル): マフラー前側の高さを下げ、口元や顎まわりを見やすく調整します。
+  [衣装調整 / Adjust] マフラー幅 / Scarf Slim (SCR_Scarf_WidthNarrow / ラジアル): マフラーの横幅を細めに調整します。
+  [衣装調整 / Adjust] ブラウス袖 / Blouse Slim (SCR_Blouse_SleeveSlim / ラジアル): ブラウスの袖幅を細めに調整します。
+  [衣装調整 / Adjust] バッグ内側 / Bag In (SCR_Bag_IN / ラジアル): バッグ本体と肩帯を体の内側寄りへ調整します。
+  [衣装調整 / Adjust] バッグ角度 / Bag Angle (SCR_Bag_Angle / ラジアル): バッグの傾き角度を微調整します。
+  [撮影雪] 雪を降らせる / Snowfall (SKR_PhotoSnow_On / トグル): 周囲に粉雪パーティクルを降らせます（スコラベル_撮影雪 配置時）。
+  [撮影雪] 前ぼけを追加 / Bokeh (SKR_PhotoSnow_Bokeh / トグル): カメラ手前にボケ感のある雪パーティクルを追加します。
+  [撮影雪] 風を吹かせる (SCR_PhotoWind_On / トグル): 雪粒と衣装・髪の揺れボーンを風になびかせます。
+  [撮影雪] 風向き・強さ (SCR_PhotoWind_X / Z / 2軸パペット): 2軸パペットで風の方向（左右・前後）と強さを自在に操作します。
+  [撮影雪] 白い吐息 / Breath (SCR_Breath_On / トグル): 口元から冬の白い吐息パーティクルを発生させます。
+着こなし・小物オンオフ・衣装調整のパラメータはVRChat側で保存（Saved）されます。撮影雪・風・白い吐息は撮影用エフェクトのため、ワールド移動時に自動リセット（Saved=OFF）される設定です。
+
+■ 撮影雪・風・白い吐息ギミック
+同梱の スコラベル_撮影雪 Prefab をアバター直下へ配置するだけで、Modular Avatar と同梱NDMFプラグイン（ScholavellePhotoWind）がメニューとアニメーションを自動構築します。
+  - 粉雪・前ぼけ雪（Snowfall / Bokeh）: 雪を降らせる / Snowfall で繊細な粉雪を降らせ、さらに 前ぼけを追加 / Bokeh をONにするとポートレート撮影映えする手前ボケ雪を重ねられます。
+  - 風ギミック（Wind / Wind Dir）: 風を吹かせる をONにし、風向き・強さ（2軸パペット）を動かすと、雪の軌道だけでなくスカート裾・マフラー・ベレー帽のリボン／チャーム・胸リボン・髪の揺れボーンまで連動して風になびきます。
+  - 白い吐息（Breath）: 白い吐息 / Breath をONにすると、口元付近（SCR_WhiteBreath）から柔らかな白い吐息パーティクルが周期的に漂います。
+  - 軽量化・オフライン時の注意: 撮影ギミックが不要な場合やアップロード容量・パフォーマンスを抑えたい場合は、スコラベル_撮影雪 Prefab を配置せず（またはEditorOnlyにして）アップロードしてください。衣装本体のみで問題なく動作します。
+
+■ 床合わせ・揺れもの・ライティング設定
+  - MA Floor Adjuster（床位置の自動補正）: 厚底ローファーに合わせて、全10アバターの衣装Prefab内に MA_FloorAdjuster を事前配置済みです。足を地面にぴったり接地させ、床への沈み込みや浮きを防ぎます。他の靴や別ギミックの床補正と併用する場合は、衣装側の MA_FloorAdjuster を無効化してください。
+  - Anchor Override（光の当たり方統一）: 全10アバターの衣装ルートに MA Mesh Settings を設定し、各アバター素体のアンカーへ揃えています。ワールドのライトプローブ環境でも顔・体と衣装の明るさが自然に馴染みます。
+  - PhysBone（揺れもの設計）: スカート裾（12列のコライダー＋角度制限付き）・マフラー・ベレー帽リボン・チャーム・胸リボン・サッチェルバッグに合計 22本 の PhysBone を組み込んでいます。走行・しゃがみ時の貫通を抑えつつ自然な揺れを実現しています。
+  - 英語統一ボーン構造: 衣装内のボーン・オブジェクト階層はすべて英語名で統一しています。改変や他ギミック連携時も扱いやすい構造です。
+
+■ テクスチャ差し替え（ジャンスカ織り柄なし）
+配布データには、標準の織り柄（チェック／ツイード調）を抑えた 「ジャンスカ織り柄なし（全26色）」 差し替え用 BaseColor テクスチャを同梱しています。
+  1. 使用している色のマテリアル（SCR_XX_PinaforeAndSuspenders 等）を複製してバックアップします。
+  2. Inspectorの lilToon 設定から メインカラー（Main Color）のテクスチャ に、ジャンスカ_織り柄なし_全26色 内の対応色PNGを割り当てます。
+  3. SCR_PinaforeBodice・SCR_PinaforeSkirt・SCR_Suspenders に適用されていることを確認します。
+
+■ Performance
+  - Triangles / Tris: △ 128,657（全12衣装メッシュ合計）
+  - Skinned Mesh Renderers: 12（＋白い吐息 ParticleSystemRenderer 1）
+  - Material Slots: 14（SCR_BeretRibbon が3スロット使用）
+  - Unique Materials: 10（衣装本体10＋白い吐息1＝計11）
+  - Texture Memory（VRAM概算）: 約 58.8 MB（57テクスチャ・最大2048px・最適化済み）
+  - PhysBone Components: 22
+
+■ 利用規約・お問い合わせ
+本商品の利用規約は、同梱の利用規約PDF（日本語・英語・韓国語・簡体字中国語、VN3ライセンス Ver.1.10 準拠）にて定めています。必ず同梱の規約PDF本文をご確認ください。
+  - 個人利用：営利・非営利を問わず許可します。
+  - 法人利用：権利者へ個別にお問い合わせください。
+  - センシティブな表現：性的表現・暴力的表現への利用を許可します（政治・宗教活動は不許可）。
+  - 改変・再配布：ご自身での調整・改変は許可します。未改変／改変データの再配布、および調整・改変の外部委託・データ貸与は不許可です。
+  - 特記事項（非対応アバターの扱い）：販売に許諾申請が必要な非対応アバターへ着用する際は、当ショップが許諾申請を行っていないことから権利関係が明確でないため、着用をお控えいただくか、アバターの権利者の個別の許諾を得ていることが確認できる証明をご提示ください。
+
+権利者：＠tei.minae ／ お問い合わせ：fumfum00z2@gmail.com
+スコラベル (Scholavelle) 取扱説明書 · 権利者 ＠tei.minae · 更新日 2026年12月15日

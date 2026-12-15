@@ -1,0 +1,127 @@
+Scholavelle 使用说明书
+================================================
+
+支持全10款模型、共26种配色，可通过轮盘菜单一键切换风衣、背心裙（连衣背带裙）、吊带裙三种穿搭风格。
+除饰品开关与8项版型微调外，还附带适合摄影的降雪、前景虚化雪、风力（联动骨骼摆动）与白色哈气机关。
+
+■ 导入服装
+  1. 在 VCC 的 VRChat 模型 Unity 工程中，先安装 Modular Avatar 与 lilToon。
+  2. 导入与您使用的模型对应的 unitypackage。
+  3. 查看下方「各模型设置」，提前调整素体的高跟形态键或隐藏指定部件（如 Wendy 的 Clothes_chest、Milltina 的 (Wear bra)Breasts_Cow = 0 等）。
+  4. 在 Assets/Scholavelle_（模型名）/Prefabs/ColorVariants/ 中选择1个喜欢的配色 Prefab（共26色），直接拖放到模型根节点下方。请勿同时放置多个配色。
+  5. 如需使用摄影用降雪、风力与白色哈气机关，请同时将附带的 スコラベル_撮影雪 Prefab 放置到模型根节点下方。
+  6. 在 GestureManager 或 VRChat 中打开 スコラベル / Scholavelle 专用菜单即可操作。
+GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插件。厚底乐福鞋的地面高度校准（MA Floor Adjuster）与光照统一（Anchor Override）已在所有服装 Prefab 中预设完成。
+
+■ 全26种配色一览
+全10款模型版本均包含以下全部26种配色的 Prefab。以 01_オブシディアン 为基准，02～26 为仅替换材质的 Prefab Variant 结构。
+  01: Obsidian (黑曜石)  |  白色
+  02: Iris (鸢尾紫)  |  白色
+  03: Charcoal (炭灰)  |  黑色（炭黑）
+  04: Wisteria (紫藤)  |  黑色（炭黑）
+  05: Rose (玫瑰粉)  |  白色
+  06: Rouge (绯红)  |  黑色（漆黑）
+  07: Jade (翡翠绿)  |  白色
+  08: Frost (霜白)  |  白色
+  09: Sage (鼠尾草绿)  |  白色
+  10: Lilac (丁香紫)  |  白色
+  11: Sapphire (蓝宝石)  |  黑色（深黑）
+  12: Emerald (祖母绿)  |  黑色（漆黑）
+  13: Amber (琥珀)  |  黑色（漆黑）
+  14: Bordeaux (波尔多红)  |  白色
+  15: Ink (墨蓝)  |  白色
+  16: Olive (橄榄绿)  |  白色
+  17: Garnet (石榴红)  |  黑色（深黑）
+  18: Peacock (孔雀蓝)  |  黑色（深黑）
+  19: Amethyst (紫水晶)  |  黑色（炭黑）
+  20: Lapis (青金石)  |  黑色（深黑）
+  21: Sky (天空蓝)  |  白色
+  22: Forest (森林绿)  |  白色
+  23: Apricot (杏色)  |  白色
+  24: Terracotta (陶土棕)  |  黑色（漆黑）
+  25: Cranberry (蔓越莓红)  |  黑色（漆黑）
+  26: Saffron (藏红花黄)  |  黑色（漆黑）
+袜子已按各配色的整体风格分配了白色及3种黑色阶（Deep / Charcoal / Jet）。您也可以在 SCR_Socks 上自由替换为 Assets/Scholavelle/Materials/ 中的其他袜子材质。
+
+■ 各模型设置与 MA Blendshape Sync 对应
+  [Shinano（信浓） (Shinano)] Floor: -10.2 mm | Sync: Breasts_big, Breasts_flat
+    请将素体的 Toe_heels 设为 100。胸部形态（Breasts_big / Breasts_flat）已通过 MA Blendshape Sync 自动联动。
+  [Eku（艾库） (Eku)] Floor: -15.6 mm | Sync: Breast_big, Breast_big_inside, Breast_inside, Breast_small, Foot_heels
+    请将素体的 Foot_heels 设为 100（将与袜子自动同步）。为防止穿模，建议隐藏素体的 Spats。
+  [Miriam（米莉亚姆） (Miriam)] Floor: +9.6 mm | Sync: Breast, Foot_heel
+    请将素体的 Foot_heel 设为 100。贝雷帽已默认应用适配发型的 Miriam_hair 形态键。
+  [Urara（丽） (Urara)] Floor: -15.4 mm | Sync: Breast_Big, Breast_Small, Toe_Heels
+    请将素体的 Toe_Heels 设为 80。贝雷帽已默认应用适配发型的 urara_hair 形态键。
+  [Ramune（波子汽水） (Ramune)] Floor: -18.4 mm | Sync: Breast_Basis_Inside, Breast_Big, Breast_Big_Inside, Breast_Little, Breast_Middle, Heel_Middle
+    请将素体的 Heel_Middle 设为 100。素体默认的 Breast_Basis_Inside（初始值 100）及各类胸部形态键已通过 MA Blendshape Sync 自动联动。
+  [Wendy（温蒂） (Wendy)] Floor: +13.6 mm | Sync: Breasts_big, Breasts_closer, Breasts_flat, Breasts_small, Toe_heels
+    请将素体的 Toe_heels 设为 100，并隐藏素体自带的 Clothes_chest。包含 Breasts_closer（初始值 100）在内的胸部形态键会自动联动。
+  [Chocolat（肖可拉） (Chocolat)] Floor: -21.4 mm | Sync: Breasts_big, Breasts_push_up, Breasts_small, Foot_HighHeel
+    请将素体的 Foot_HighHeel 设为 100。默认胸部设置（Breasts_small = 75）及各类胸部形态键会自动联动。
+  [NanaseNoir（七濑诺瓦尔） (NanaseNoir)] Floor: -31.9 mm | Sync: 14_Breast_big, 15_Breast_small
+    请将 main_body 的 Highheels 设为 55。贝雷帽已默认应用适配发型的 NanaseNoir_hair 形态键。
+  [Milltina（米尔蒂娜） (Milltina)] Floor: -17.2 mm | Sync: (No bra)Breasts_Small, (Wear bra)Breasts_Cow, (Wear bra)Breasts_Normal, Foot_heel
+    请将素体的 Foot_heel 设为 70，并务必将 (Wear bra)Breasts_Cow 设为 0（保持默认 100 会导致穿模）。贝雷帽已默认应用 Milltina_hair 形态键。
+  [SiuSiu (SiuSiu)] Floor: +18.7 mm | Sync: breasts_big, breasts_bra, breasts_bra2, breasts_small, slim_back
+    请隐藏素体自带的服装部件（Costume_Cloth* 等）。若在部分姿势下出现穿模，可调整素体上的 shrink_hip_lower2–4 / shrink_leg_upper1。
+
+■ 使用专用轮盘菜单
+  [着こなし / Style] コート / Coat (SCROutfitStyle = 0 / 开关): 切换为身穿风衣的默认造型。
+  [着こなし / Style] ジャンスカ / Jumper (SCROutfitStyle = 1 / 开关): 脱下风衣切换为背心裙造型，背包位置也会自动适配。
+  [着こなし / Style] 吊りスカート / Suspender (SCROutfitStyle = 2 / 开关): 隐藏背心裙上身，切换为吊带裙造型。
+  [小物・オンオフ / Items] マフラー / Scarf (SCRScarfOn / 开关): 开关围巾显示（默认开启）。
+  [小物・オンオフ / Items] ベレー帽・頭飾り / Beret (SCRHeadAccessoriesOn / 开关): 开关贝雷帽、蝴蝶结与挂饰显示（默认开启）。
+  [小物・オンオフ / Items] ベレー帽耳出し / Beret Back (SCRBeretEarOut / 滑块): 平滑向后微调贝雷帽位置，方便露出兽耳或适配发型。
+  [小物・オンオフ / Items] バッグ / Bag (SCRBagOn / 开关): 开关斜挎剑桥包显示（默认开启）。
+  [衣装調整 / Adjust] コート袖細め / Coat Sleeve (SCR_Coat_SleeveSlim / 滑块): 收窄风衣衣袖宽度。
+  [衣装調整 / Adjust] コート腰細め / Coat Waist (SCR_Coat_WaistSlim / 滑块): 收紧风衣腰线轮廓。
+  [衣装調整 / Adjust] コート襟狭め / Coat Collar (SCR_Coat_CollarNarrow / 滑块): 收窄风衣领口（不戴围巾时尤佳）。
+  [衣装調整 / Adjust] マフラー下 / Scarf Down (SCR_Scarf_FrontDown / 滑块): 降低围巾前侧高度，方便露出下巴与嘴部。
+  [衣装調整 / Adjust] マフラー幅 / Scarf Slim (SCR_Scarf_WidthNarrow / 滑块): 收窄围巾横向宽度。
+  [衣装調整 / Adjust] ブラウス袖 / Blouse Slim (SCR_Blouse_SleeveSlim / 滑块): 收窄衬衫衣袖宽度。
+  [衣装調整 / Adjust] バッグ内側 / Bag In (SCR_Bag_IN / 滑块): 将包体与肩带向身体内侧微调。
+  [衣装調整 / Adjust] バッグ角度 / Bag Angle (SCR_Bag_Angle / 滑块): 微调斜挎包的倾斜角度。
+  [撮影雪（摄影降雪）] 雪を降らせる / Snowfall (SKR_PhotoSnow_On / 开关): 在角色周围飘落细雪粒子（需放置 スコラベル_撮影雪）。
+  [撮影雪（摄影降雪）] 前ぼけを追加 / Bokeh (SKR_PhotoSnow_Bokeh / 开关): 在镜头前方叠加虚化雪花粒子，增强人像氛围感。
+  [撮影雪（摄影降雪）] 風を吹かせる（风力） (SCR_PhotoWind_On / 开关): 开启风力效果，联动吹动雪花及服装/头发物理骨骼。
+  [撮影雪（摄影降雪）] 風向き・強さ（风向与风力） (SCR_PhotoWind_X / Z / 双轴控制): 通过双轴面板自由调节风的方向（左右/前后）与强弱。
+  [撮影雪（摄影降雪）] 白い吐息 / Breath (SCR_Breath_On / 开关): 在口鼻处产生冬日白色哈气粒子效果。
+穿搭风格、饰品开关与版型微调参数均会在 VRChat 中保存（Saved）。降雪、风力与白气为摄影特效，切换世界时会自动重置（Saved=OFF）。
+
+■ 摄影降雪·风力·白色哈气机关
+只需将附带的 スコラベル_撮影雪 Prefab 放置在模型根节点下方，Modular Avatar 与附带的 NDMF 插件（ScholavellePhotoWind）便会自动生成菜单与动画。
+  - 细雪与前景虚化雪（Snowfall / Bokeh）: 开启 雪を降らせる / Snowfall 即可飘落细腻粉雪；再开启 前ぼけを追加 / Bokeh 可叠加富有镜头感的前景虚化雪花。
+  - 联动风力机关（Wind / Wind Dir）: 开启 風を吹かせる 并操作 風向き・強さ（双轴控制），不仅会改变雪花飘落方向，还会同步吹动裙摆、围巾、贝雷帽蝴蝶结/挂饰、领结及头发 PhysBone。
+  - 白色哈气（Breath）: 开启 白い吐息 / Breath 后，口鼻附近（SCR_WhiteBreath）会周期性飘出柔和的白色冬日哈气。
+  - 轻量化提示: 如不需要摄影特效或希望减小上传体积，可不放置（或设为 EditorOnly）スコラベル_撮影雪 Prefab，服装本体可独立正常运行。
+
+■ 地面校准·物理（PhysBone）·光照设置
+  - MA Floor Adjuster（地面高度自动校准）: 已根据厚底乐福鞋高度为全10款模型的服装 Prefab 预设 MA_FloorAdjuster，防止双脚陷入地面或悬空。如与其他鞋履/地面校准机关同时使用，可禁用服装内的 MA_FloorAdjuster。
+  - Anchor Override（光照统一）: 全10款模型的服装根节点均已配置 MA Mesh Settings，与素体共享光照锚点，确保在不同世界的 Light Probe 环境下肤色与服装明暗自然协调。
+  - PhysBone（物理摆动设置）: 裙摆（12列碰撞体与角度限制）、围巾、贝雷帽蝴蝶结、挂饰、领结与斜挎包共配置 22 组 PhysBone，兼顾自然飘逸与跑动/下蹲防穿模。
+  - 全英文骨骼命名: 服装内部骨骼与层级均已统一为英文命名，便于二次改模与插件联动。
+
+■ 替换贴图（无织纹背心裙）
+附带不含织纹/格纹肌理的「无织纹背心裙（全26色）」替换用 BaseColor 贴图，可按喜好切换为纯色质感。
+  1. 复制当前配色的材质（如 SCR_XX_PinaforeAndSuspenders）作为备份。
+  2. 在 Inspector 的 lilToon 设置中，将 Main Color 贴图替换为 ジャンスカ_織り柄なし_全26色 文件夹中对应配色的 PNG。
+  3. 确认 SCR_PinaforeBodice、SCR_PinaforeSkirt 与 SCR_Suspenders 已应用该材质即可。
+
+■ Performance（性能参数）
+  - Triangles / Tris（三角面数）: △ 128,657（全12个服装网格合计）
+  - Skinned Mesh Renderers: 12（+ 白色哈气 ParticleSystemRenderer 1）
+  - Material Slots（材质槽）: 14（SCR_BeretRibbon 使用 3 个材质槽）
+  - Unique Materials（独立材质）: 10（服装本体 10 + 白色哈气 1 = 共 11）
+  - Texture Memory（显存估算）: 约 58.8 MB（57张贴图，最大 2048px，已优化尺寸）
+  - PhysBone Components: 22
+
+■ 使用条款与联系方式
+本商品的使用条款详见随附的使用条款 PDF（日语、英语、韩语、简体中文，基于 VN3 许可协议 Ver. 1.10），请务必阅读 PDF 全文（以日文原文为准）。
+  - 个人使用：无论营利或非营利目的均允许使用。
+  - 法人使用：请单独联系权利人咨询。
+  - 敏感内容表达：允许用于性表现与暴力表现（禁止用于政治及宗教活动）。
+  - 修改与再分发：允许个人调整与修改；禁止未修改或修改后的数据再分发，禁止外包委托调整/修改及出借数据。
+  - 特别事项（非对应模型的处理）：如需穿戴于销售对应服装须向权利人申请许可的非对应模型上，由于本店未提交许可申请、权利关系尚不明确，请勿穿戴，或须出示可证明已获得该模型权利人单独许可的证明文件。
+
+权利人：＠tei.minae ／ 联系方式：fumfum00z2@gmail.com
+Scholavelle 使用说明书 · 权利人 ＠tei.minae · 更新日期 2026年12月15日
