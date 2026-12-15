@@ -9,7 +9,7 @@
   2. 사용하는 아바타에 대응하는 unitypackage를 임포트합니다.
   3. 아래 「아바타별 설정」을 확인하여 소체의 힐 셰이프키 및 비표시 파츠(웬디의 Clothes_chest, 밀티나의 (Wear bra)Breasts_Cow = 0 등)를 사전에 설정합니다.
   4. Assets/Scholavelle_(아바타명)/Prefabs/ColorVariants/에서 원하는 색상의 Prefab(전 26색)을 1개만 선택해 아바타 바로 아래에 배치합니다. 여러 색상을 동시에 배치하지 마세요.
-  5. [선택·별도 Prefab] 촬영용 눈·바람·하얀 입김 기믹을 사용할 경우, 의상 Prefab과 별도로 동봉된 スコラベル_撮影雪 Prefab도 아바타 바로 아래(의상 Prefab 내부가 아닌 나란히)에 추가 배치합니다.
+  5. [선택·별도 Prefab] 촬영용 눈·바람·하얀 입김 기믹을 사용할 경우, 의상 Prefab과 별도로 Assets/Scholavelle_(아바타명)/Prefabs/スコラベル_撮影雪.prefab 도 아바타 바로 아래(의상 Prefab 내부가 아닌 나란히)에 추가 배치합니다.
   6. GestureManager 또는 VRChat에서 スコラベル / Scholavelle 전용 메뉴를 엽니다.
 
   [배치 예시]
@@ -47,7 +47,7 @@ GestureManager는 Unity 내부 동작 확인용 도구이며 필수 구성요소
   24: Terracotta (테라코타)  |  블랙 (제트)
   25: Cranberry (크랜베리)  |  블랙 (제트)
   26: Saffron (사프란)  |  블랙 (제트)
-양말은 각 배색에 맞춰 화이트 및 블랙 3단계(Deep / Charcoal / Jet)가 적용되어 있습니다. 취향에 따라 SCR_Socks의 머티리얼을 Assets/Scholavelle/Materials/ 내 다른 양말 머티리얼로 교체할 수 있습니다.
+양말은 각 배색에 맞춰 화이트 및 블랙 3단계(Deep / Charcoal / Jet)가 적용되어 있습니다. 취향에 따라 SCR_Socks의 머티리얼을 Assets/Scholavelle_(아바타명)/Materials/ 내 다른 양말 머티리얼로 교체할 수 있습니다.
 
 ■ 아바타별 설정 및 MA Blendshape Sync 대응
   [시나노 (Shinano)] Floor: -10.2 mm | Sync: Breasts_big, Breasts_flat
@@ -97,7 +97,7 @@ GestureManager는 Unity 내부 동작 확인용 도구이며 필수 구성요소
 ■ 촬영 눈·바람·하얀 입김 기믹
 ※ 의상 Prefab과 별도로「スコラベル_撮影雪」Prefab의 수동 추가가 필요합니다.
   1. 먼저 의상 Prefab(예: 01_オブシディアン)을 아바타 바로 아래에 배치합니다.
-  2. 이어서 동봉된 スコラベル_撮影雪 Prefab을 의상 Prefab 내부가 아닌 같은 아바타 바로 아래에 나란히 배치합니다.
+  2. 이어서 Assets/Scholavelle_(아바타명)/Prefabs/スコラベル_撮影雪.prefab 을 의상 Prefab 내부가 아닌 같은 아바타 바로 아래에 나란히 배치합니다.
   3. Modular Avatar와 동봉 NDMF 플러그인(ScholavellePhotoWind)이 자동으로 통합하여 スコラベル / Scholavelle → 撮影雪 메뉴를 사용할 수 있게 됩니다.
   - 가루눈·전경 보케(Snowfall / Bokeh): 雪を降らせる / Snowfall로 섬세한 가루눈을 내리고, 前ぼけを追加 / Bokeh를 켜면 인물 촬영에 어울리는 전경 보케 눈을 겹칠 수 있습니다.
   - 바람 기믹(Wind / Wind Dir): 風を吹かせる를 ON하고 風向き・強さ(2축 퍼펫)를 조작하면 눈의 궤적뿐 아니라 스커트 자락·머플러·베레모 리본/참·가슴 리본·헤어 PhysBone까지 바람 방향에 맞춰 함께 흩날립니다.

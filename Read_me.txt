@@ -9,7 +9,7 @@
   2. 使用するアバターに対応した unitypackage をインポートします。
   3. 下の「アバター別の設定」を確認し、素体側のヒール用シェイプキーや非表示パーツ（ウェンディの Clothes_chest、ミルティナの (Wear bra)Breasts_Cow = 0 等）を事前に設定します。
   4. Assets/Scholavelle_（アバター名）/Prefabs/ColorVariants/ から好みの色のPrefab（全26色）を 1つだけ 選び、アバター直下へ配置します。色違いを同時に複数配置しないでください。
-  5. 【任意・別Prefab】撮影用の雪・風・白い吐息ギミックを使う場合は、衣装Prefabとは別に同梱の スコラベル_撮影雪 Prefab もアバター直下（衣装Prefabの中ではなく並べて）へ配置します。
+  5. 【任意・別Prefab】撮影用の雪・風・白い吐息ギミックを使う場合は、衣装Prefabとは別に Assets/Scholavelle_（アバター名）/Prefabs/スコラベル_撮影雪.prefab もアバター直下（衣装Prefabの中ではなく並べて）へ配置します。
   6. GestureManagerまたはVRChatで、スコラベル / Scholavelle の専用メニューを開きます。
 
   [配置例]
@@ -47,7 +47,7 @@ GestureManagerはUnity内での動作確認用です。衣装を使用するた�
   24: テラコッタ  |  ブラック（ジェット）
   25: クランベリー  |  ブラック（ジェット）
   26: サフラン  |  ブラック（ジェット）
-靴下は各カラーの世界観に合わせてホワイトおよびブラック3階調（Deep / Charcoal / Jet）を割り当てています。お好みで SCR_Socks のマテリアルを他の靴下マテリアル（Assets/Scholavelle/Materials/ 内）へ差し替えることもできます。
+靴下は各カラーの世界観に合わせてホワイトおよびブラック3階調（Deep / Charcoal / Jet）を割り当てています。お好みで SCR_Socks のマテリアルを他の靴下マテリアル（Assets/Scholavelle_（アバター名）/Materials/ 内）へ差し替えることもできます。
 
 ■ アバター別の設定と MA Blendshape Sync 対応
   [しなの (Shinano)] Floor: -10.2 mm | Sync: Breasts_big, Breasts_flat
@@ -97,7 +97,7 @@ GestureManagerはUnity内での動作確認用です。衣装を使用するた�
 ■ 撮影雪・風・白い吐息ギミック
 ※衣装Prefabとは別に「スコラベル_撮影雪」Prefabの手動追加が必要です。
   1. 先に衣装Prefab（例: 01_オブシディアン）をアバター直下へ配置します。
-  2. 続けて、同梱の スコラベル_撮影雪 Prefab を衣装Prefabの中ではなく、同じアバター直下へ並べて配置します。
+  2. 続けて、Assets/Scholavelle_（アバター名）/Prefabs/スコラベル_撮影雪.prefab を衣装Prefabの中ではなく、同じアバター直下へ並べて配置します。
   3. これだけで Modular Avatar と同梱NDMFプラグイン（ScholavellePhotoWind）が自動組み込みを行い、スコラベル / Scholavelle → 撮影雪 が使えるようになります。
   - 粉雪・前ぼけ雪（Snowfall / Bokeh）: 雪を降らせる / Snowfall で繊細な粉雪を降らせ、さらに 前ぼけを追加 / Bokeh をONにするとポートレート撮影映えする手前ボケ雪を重ねられます。
   - 風ギミック（Wind / Wind Dir）: 風を吹かせる をONにし、風向き・強さ（2軸パペット）を動かすと、雪の軌道だけでなくスカート裾・マフラー・ベレー帽のリボン／チャーム・胸リボン・髪の揺れボーンまで連動して風になびきます。

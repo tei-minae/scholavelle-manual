@@ -9,7 +9,7 @@ Scholavelle 使用说明书
   2. 导入与您使用的模型对应的 unitypackage。
   3. 查看下方「各模型设置」，提前调整素体的高跟形态键或隐藏指定部件（如 Wendy 的 Clothes_chest、Milltina 的 (Wear bra)Breasts_Cow = 0 等）。
   4. 在 Assets/Scholavelle_（模型名）/Prefabs/ColorVariants/ 中选择1个喜欢的配色 Prefab（共26色），直接拖放到模型根节点下方。请勿同时放置多个配色。
-  5. 【可选·独立 Prefab】如需使用摄影用降雪、风力与白色哈气机关，需在服装 Prefab 之外，额外将附带的 スコラベル_撮影雪 Prefab 并列放置到模型根节点下方（不要放进服装 Prefab 内部）。
+  5. 【可选·独立 Prefab】如需使用摄影用降雪、风力与白色哈气机关，需在服装 Prefab 之外，额外将 Assets/Scholavelle_（模型名）/Prefabs/スコラベル_撮影雪.prefab 并列放置到模型根节点下方（不要放进服装 Prefab 内部）。
   6. 在 GestureManager 或 VRChat 中打开 スコラベル / Scholavelle 专用菜单即可操作。
 
   [层级示例]
@@ -47,7 +47,7 @@ GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插�
   24: Terracotta (陶土棕)  |  黑色（漆黑）
   25: Cranberry (蔓越莓红)  |  黑色（漆黑）
   26: Saffron (藏红花黄)  |  黑色（漆黑）
-袜子已按各配色的整体风格分配了白色及3种黑色阶（Deep / Charcoal / Jet）。您也可以在 SCR_Socks 上自由替换为 Assets/Scholavelle/Materials/ 中的其他袜子材质。
+袜子已按各配色的整体风格分配了白色及3种黑色阶（Deep / Charcoal / Jet）。您也可以在 SCR_Socks 上自由替换为 Assets/Scholavelle_（模型名）/Materials/ 中的其他袜子材质。
 
 ■ 各模型设置与 MA Blendshape Sync 对应
   [Shinano（信浓） (Shinano)] Floor: -10.2 mm | Sync: Breasts_big, Breasts_flat
@@ -97,7 +97,7 @@ GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插�
 ■ 摄影降雪·风力·白色哈气机关
 ※ 需在服装 Prefab 之外单独手动添加「スコラベル_撮影雪」Prefab。
   1. 先将所选配色的服装 Prefab（例: 01_オブシディアン）拖放到模型根节点下方。
-  2. 接着将附带的独立 スコラベル_撮影雪 Prefab 与服装 Prefab 并列拖放到同一模型根节点下方（勿放进服装内部）。
+  2. 接着将 Assets/Scholavelle_（模型名）/Prefabs/スコラベル_撮影雪.prefab 与服装 Prefab 并列拖放到同一模型根节点下方（勿放进服装内部）。
   3. Modular Avatar 与附带的 NDMF 插件（ScholavellePhotoWind）会自动构建菜单与动画，添加 スコラベル / Scholavelle → 撮影雪。
   - 细雪与前景虚化雪（Snowfall / Bokeh）: 开启 雪を降らせる / Snowfall 即可飘落细腻粉雪；再开启 前ぼけを追加 / Bokeh 可叠加富有镜头感的前景虚化雪花。
   - 联动风力机关（Wind / Wind Dir）: 开启 風を吹かせる 并操作 風向き・強さ（双轴控制），不仅会改变雪花飘落方向，还会同步吹动裙摆、围巾、贝雷帽蝴蝶结/挂饰、领结及头发 PhysBone。

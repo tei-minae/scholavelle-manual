@@ -9,7 +9,7 @@ Includes accessory toggles, 8 silhouette fine-tuning sliders, plus photography g
   2. Import the unitypackage matching your avatar.
   3. Check Per-Avatar Settings below and configure any required body heel blendshapes or hidden meshes (e.g., Wendy's Clothes_chest, Milltina's (Wear bra)Breasts_Cow = 0).
   4. Choose one color prefab (out of 26 colors) from Assets/Scholavelle_<Avatar>/Prefabs/ColorVariants/ and drop it directly under your avatar root. Do not place multiple color variants at once.
-  5. [Optional Separate Prefab] If you want the photography snow, wind, and white breath gimmicks, also drop the separate スコラベル_撮影雪 prefab directly under your avatar root (side-by-side, not nested inside the outfit prefab).
+  5. [Optional Separate Prefab] If you want the photography snow, wind, and white breath gimmicks, also drop Assets/Scholavelle_<Avatar>/Prefabs/スコラベル_撮影雪.prefab directly under your avatar root (side-by-side, not nested inside the outfit prefab).
   6. Open the スコラベル / Scholavelle menu in GestureManager or VRChat.
 
   [Hierarchy Example]
@@ -47,7 +47,7 @@ All 10 avatar versions include the following 26 color prefabs. 01_オブシデ�
   24: Terracotta  |  Black (Jet)
   25: Cranberry  |  Black (Jet)
   26: Saffron  |  Black (Jet)
-Socks are matched to each palette using White or three Black shades (Deep / Charcoal / Jet). You can freely swap the material on SCR_Socks using the materials in Assets/Scholavelle/Materials/.
+Socks are matched to each palette using White or three Black shades (Deep / Charcoal / Jet). You can freely swap the material on SCR_Socks using the materials in Assets/Scholavelle_<Avatar>/Materials/.
 
 ■ Per-Avatar Settings & MA Blendshape Sync
   [Shinano (Shinano)] Floor: -10.2 mm | Sync: Breasts_big, Breasts_flat
@@ -97,7 +97,7 @@ Style, Items, and Adjust parameters are Saved across worlds. Snow, Wind, and Whi
 ■ Photography Gimmicks (Snow, Wind & White Breath)
 *Requires manually adding the separate スコラベル_撮影雪 prefab in addition to the outfit prefab.
   1. First, place your chosen outfit prefab (e.g. 01_オブシディアン) directly under your avatar root.
-  2. Next, place the separate スコラベル_撮影雪 prefab directly under the same avatar root (do not nest inside the outfit prefab).
+  2. Next, place Assets/Scholavelle_<Avatar>/Prefabs/スコラベル_撮影雪.prefab directly under the same avatar root (do not nest inside the outfit prefab).
   3. Modular Avatar and the bundled NDMF plugin (ScholavellePhotoWind) automatically build the animations and add スコラベル / Scholavelle -> 撮影雪.
   - Snowfall & Foreground Bokeh: Turn on 雪を降らせる / Snowfall for fine falling snow, and add 前ぼけを追加 / Bokeh for cinematic foreground bokeh snow in photos.
   - PhysBone-Linked Wind: Enable 風を吹かせる and steer 風向き・強さ (2-Axis Puppet) to blow not only the snow particles, but also skirt hems, scarf, beret bow/charm, neck ribbon, and hair PhysBones in sync.
