@@ -8,7 +8,7 @@
   1. VCCのVRChatアバター用Unity Projectに、Modular Avatar と lilToon を先に導入します。
   2. 使用するアバターに対応した unitypackage をインポートします。
   3. 下の「アバター別の設定」を確認し、素体側のヒール用シェイプキーや非表示パーツ（ウェンディの Clothes_chest、ミルティナの (Wear bra)Breasts_Cow = 0 等）を事前に設定します。
-  4. Assets/Scholavelle_（アバター名）/Prefabs/ColorVariants/ から好みの色のPrefab（全26色）を 1つだけ 選び、アバター直下へ配置します。色違いを同時に複数配置しないでください。
+  4. 標準カラーの Assets/Scholavelle_（アバター名）/Prefabs/01_オブシディアン.prefab、または他25色が入った Prefabs/ColorVariants/（02〜26）から好みの色のPrefabを 1つだけ 選び、アバター直下へ配置します。色違いを同時に複数配置しないでください。
   5. 【任意・別Prefab】撮影用の雪・風・白い吐息ギミックを使う場合は、衣装Prefabとは別に Assets/Scholavelle_（アバター名）/Prefabs/スコラベル_撮影雪.prefab もアバター直下（衣装Prefabの中ではなく並べて）へ配置します。
   6. GestureManagerまたはVRChatで、スコラベル / Scholavelle の専用メニューを開きます。
 
@@ -20,7 +20,7 @@
 GestureManagerはUnity内での動作確認用です。衣装を使用するための必須ツールではありません。厚底ローファーの床合わせ（MA Floor Adjuster）とライティング統一（Anchor Override）は各衣装Prefabにあらかじめ設定されています。
 
 ■ 全26色のカラーバリエーション
-全10アバター版それぞれに、以下の 全26色 のPrefabを同梱しています。01_オブシディアン を基準とし、02〜26 はマテリアル差分のみを持つ Prefab Variant 構成です。
+全10アバター版それぞれに、以下の 全26色 のPrefabを同梱しています。Prefabs/01_オブシディアン.prefab を基準とし、02〜26 は Prefabs/ColorVariants/ 内にマテリアル差分のみの Prefab Variant として収録しています。
   01: オブシディアン  |  ホワイト（白）
   02: アイリス  |  ホワイト（白）
   03: チャコール  |  ブラック（チャコール）

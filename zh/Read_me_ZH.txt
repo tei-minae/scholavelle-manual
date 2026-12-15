@@ -8,7 +8,7 @@ Scholavelle 使用说明书
   1. 在 VCC 的 VRChat 模型 Unity 工程中，先安装 Modular Avatar 与 lilToon。
   2. 导入与您使用的模型对应的 unitypackage。
   3. 查看下方「各模型设置」，提前调整素体的高跟形态键或隐藏指定部件（如 Wendy 的 Clothes_chest、Milltina 的 (Wear bra)Breasts_Cow = 0 等）。
-  4. 在 Assets/Scholavelle_（模型名）/Prefabs/ColorVariants/ 中选择1个喜欢的配色 Prefab（共26色），直接拖放到模型根节点下方。请勿同时放置多个配色。
+  4. 从默认配色 Assets/Scholavelle_（模型名）/Prefabs/01_オブシディアン.prefab，或存放其余25色（02～26）的 Prefabs/ColorVariants/ 中选择1个喜欢的配色 Prefab，直接拖放到模型根节点下方。请勿同时放置多个配色。
   5. 【可选·独立 Prefab】如需使用摄影用降雪、风力与白色哈气机关，需在服装 Prefab 之外，额外将 Assets/Scholavelle_（模型名）/Prefabs/スコラベル_撮影雪.prefab 并列放置到模型根节点下方（不要放进服装 Prefab 内部）。
   6. 在 GestureManager 或 VRChat 中打开 スコラベル / Scholavelle 专用菜单即可操作。
 
@@ -20,7 +20,7 @@ Scholavelle 使用说明书
 GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插件。厚底乐福鞋的地面高度校准（MA Floor Adjuster）与光照统一（Anchor Override）已在所有服装 Prefab 中预设完成。
 
 ■ 全26种配色一览
-全10款模型版本均包含以下全部26种配色的 Prefab。以 01_オブシディアン 为基准，02～26 为仅替换材质的 Prefab Variant 结构。
+全10款模型版本均包含以下全部26种配色的 Prefab。以 Prefabs/01_オブシディアン.prefab 为基准，02～26 作为仅替换材质的 Prefab Variant 收录在 Prefabs/ColorVariants/ 文件夹内。
   01: Obsidian (黑曜石)  |  白色
   02: Iris (鸢尾紫)  |  白色
   03: Charcoal (炭灰)  |  黑色（炭黑）

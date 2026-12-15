@@ -8,7 +8,7 @@
   1. VCC의 VRChat 아바타용 Unity 프로젝트에 Modular Avatar와 lilToon을 먼저 설치합니다.
   2. 사용하는 아바타에 대응하는 unitypackage를 임포트합니다.
   3. 아래 「아바타별 설정」을 확인하여 소체의 힐 셰이프키 및 비표시 파츠(웬디의 Clothes_chest, 밀티나의 (Wear bra)Breasts_Cow = 0 등)를 사전에 설정합니다.
-  4. Assets/Scholavelle_(아바타명)/Prefabs/ColorVariants/에서 원하는 색상의 Prefab(전 26색)을 1개만 선택해 아바타 바로 아래에 배치합니다. 여러 색상을 동시에 배치하지 마세요.
+  4. 기본 색상인 Assets/Scholavelle_(아바타명)/Prefabs/01_オブシディアン.prefab 또는 나머지 25색이 들어 있는 Prefabs/ColorVariants/(02~26)에서 원하는 색상의 Prefab을 1개만 선택해 아바타 바로 아래에 배치합니다. 여러 색상을 동시에 배치하지 마세요.
   5. [선택·별도 Prefab] 촬영용 눈·바람·하얀 입김 기믹을 사용할 경우, 의상 Prefab과 별도로 Assets/Scholavelle_(아바타명)/Prefabs/スコラベル_撮影雪.prefab 도 아바타 바로 아래(의상 Prefab 내부가 아닌 나란히)에 추가 배치합니다.
   6. GestureManager 또는 VRChat에서 スコラベル / Scholavelle 전용 메뉴를 엽니다.
 
@@ -20,7 +20,7 @@
 GestureManager는 Unity 내부 동작 확인용 도구이며 필수 구성요소는 아닙니다. 통굽 로퍼용 바닥 높이 보정(MA Floor Adjuster)과 광원 통일(Anchor Override)은 모든 의상 Prefab에 기본 설정되어 있습니다.
 
 ■ 전 26색 컬러 바리에이션
-전 10아바타 버전 모두에 아래 전 26색 Prefab이 포함되어 있습니다. 01_オブシディアン을 기준으로 02~26은 머티리얼 차이만 적용된 Prefab Variant 구조입니다.
+전 10아바타 버전 모두에 아래 전 26색 Prefab이 포함되어 있습니다. Prefabs/01_オブシディアン.prefab을 기준으로, 02~26은 Prefabs/ColorVariants/ 폴더 안에 머티리얼 차이만 적용된 Prefab Variant로 수록되어 있습니다.
   01: Obsidian (옵시디언)  |  화이트 (흰색)
   02: Iris (아이리스)  |  화이트 (흰색)
   03: Charcoal (차콜)  |  블랙 (차콜)

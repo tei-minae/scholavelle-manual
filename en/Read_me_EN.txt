@@ -8,7 +8,7 @@ Includes accessory toggles, 8 silhouette fine-tuning sliders, plus photography g
   1. Install Modular Avatar and lilToon into your VCC VRChat Avatar Unity project first.
   2. Import the unitypackage matching your avatar.
   3. Check Per-Avatar Settings below and configure any required body heel blendshapes or hidden meshes (e.g., Wendy's Clothes_chest, Milltina's (Wear bra)Breasts_Cow = 0).
-  4. Choose one color prefab (out of 26 colors) from Assets/Scholavelle_<Avatar>/Prefabs/ColorVariants/ and drop it directly under your avatar root. Do not place multiple color variants at once.
+  4. Choose one color prefab—either the standard Assets/Scholavelle_<Avatar>/Prefabs/01_オブシディアン.prefab or one of the 25 variants (02–26) in Prefabs/ColorVariants/—and drop it directly under your avatar root. Do not place multiple color variants at once.
   5. [Optional Separate Prefab] If you want the photography snow, wind, and white breath gimmicks, also drop Assets/Scholavelle_<Avatar>/Prefabs/スコラベル_撮影雪.prefab directly under your avatar root (side-by-side, not nested inside the outfit prefab).
   6. Open the スコラベル / Scholavelle menu in GestureManager or VRChat.
 
@@ -20,7 +20,7 @@ Includes accessory toggles, 8 silhouette fine-tuning sliders, plus photography g
 GestureManager is only for testing inside Unity and is not required to use the outfit. Platform loafer floor alignment (MA Floor Adjuster) and unified lighting (Anchor Override) are pre-configured in every outfit prefab.
 
 ■ 26 Color Variations
-All 10 avatar versions include the following 26 color prefabs. 01_オブシディアン (Obsidian) is the base prefab, while 02–26 are lightweight Prefab Variants overriding only materials.
+All 10 avatar versions include the following 26 color prefabs. Prefabs/01_オブシディアン.prefab (Obsidian) is the base prefab, while 02–26 are lightweight Prefab Variants inside Prefabs/ColorVariants/.
   01: Obsidian  |  White
   02: Iris  |  White
   03: Charcoal  |  Black (Charcoal)
