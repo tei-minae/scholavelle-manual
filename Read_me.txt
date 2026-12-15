@@ -99,7 +99,6 @@ GestureManagerはUnity内での動作確認用です。衣装を使用するた�
   - MA Floor Adjuster（床位置の自動補正）: 厚底ローファーに合わせて、全10アバターの衣装Prefab内に MA_FloorAdjuster を事前配置済みです。足を地面にぴったり接地させ、床への沈み込みや浮きを防ぎます。他の靴や別ギミックの床補正と併用する場合は、衣装側の MA_FloorAdjuster を無効化してください。
   - Anchor Override（光の当たり方統一）: 全10アバターの衣装ルートに MA Mesh Settings を設定し、各アバター素体のアンカーへ揃えています。ワールドのライトプローブ環境でも顔・体と衣装の明るさが自然に馴染みます。
   - PhysBone（揺れもの設計）: スカート裾（12列のコライダー＋角度制限付き）・マフラー・ベレー帽リボン・チャーム・胸リボン・サッチェルバッグに合計 22本 の PhysBone を組み込んでいます。走行・しゃがみ時の貫通を抑えつつ自然な揺れを実現しています。
-  - 英語統一ボーン構造: 衣装内のボーン・オブジェクト階層はすべて英語名で統一しています。改変や他ギミック連携時も扱いやすい構造です。
 
 ■ テクスチャ差し替え（ジャンスカ織り柄なし）
 配布データには、標準の織り柄（チェック／ツイード調）を抑えた 「ジャンスカ織り柄なし（全26色）」 差し替え用 BaseColor テクスチャを同梱しています。
@@ -112,7 +111,8 @@ GestureManagerはUnity内での動作確認用です。衣装を使用するた�
   - Skinned Mesh Renderers: 12（＋白い吐息 ParticleSystemRenderer 1）
   - Material Slots: 14（SCR_BeretRibbon が3スロット使用）
   - Unique Materials: 10（衣装本体10＋白い吐息1＝計11）
-  - Texture Memory（VRAM概算）: 約 58.8 MB（57テクスチャ・最大2048px・最適化済み）
+  - Texture Memory（VRAM概算）: 約 58.9 MB（57テクスチャ・最大2048px・最適化済み／VRChat実測差分：16.68 MB → 75.60 MB）
+  - 衣装単体アップロード時の Download Size: 約 30.7 MB（VRChat実測差分：うらら素体 5.76 MB → 衣装着用時 36.49 MB）
   - PhysBone Components: 22
 
 ■ 利用規約・お問い合わせ

@@ -37,8 +37,9 @@ td:first-child.num{text-align:center;width:44px}
 .badge{display:inline-block;font-size:11.5px;padding:2px 7px;border-radius:4px;background:#eef2f7;color:#243447;font-weight:700;margin-right:4px}
 .badge.rad{background:#f5eef0;color:#7a2e3e}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.two article{border-top:2px solid var(--line);padding-top:6px}
-.two h3{margin:8px 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.two article,.three article{border-top:2px solid var(--line);padding-top:6px}
+.two h3,.three h3{margin:8px 0}
 .steps{padding-left:24px}
 code{font-size:.88em;font-family:Consolas,"Yu Gothic",monospace;overflow-wrap:anywhere;background:#f1f3f6;padding:2px 5px;border-radius:3px}
 .small{font-size:13px;color:var(--muted)}
@@ -69,7 +70,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 #blendshapes .shape-no-results{padding:18px 0;font-size:14px}
 @media(max-width:700px){
   header{padding-top:26px}main{padding:20px 12px}section{padding:22px 16px}
-  .two,.avatar-notes{grid-template-columns:1fr;gap:14px}
+  .two,.three,.avatar-notes{grid-template-columns:1fr;gap:14px}
   th,td{padding:9px;font-size:13px}.languages{justify-content:flex-start}
   #blendshapes .shape-controls{display:block}#blendshapes label{margin-bottom:12px}
   #blendshapes select,#blendshapes input{width:100%;min-width:0}
@@ -146,7 +147,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 
 <section id="features">
 <h2>床合わせ・揺れもの・ライティング設定</h2>
-<div class="two"><article><h3>MA Floor Adjuster（床位置の自動補正）</h3><p>厚底ローファーに合わせて、全10アバターの衣装Prefab内に <code>MA_FloorAdjuster</code> を事前配置済みです。足を地面にぴったり接地させ、床への沈み込みや浮きを防ぎます。他の靴や別ギミックの床補正と併用する場合は、衣装側の <code>MA_FloorAdjuster</code> を無効化してください。</p></article><article><h3>Anchor Override（光の当たり方統一）</h3><p>全10アバターの衣装ルートに <code>MA Mesh Settings</code> を設定し、各アバター素体のアンカーへ揃えています。ワールドのライトプローブ環境でも顔・体と衣装の明るさが自然に馴染みます。</p></article><article><h3>PhysBone（揺れもの設計）</h3><p>スカート裾（12列のコライダー＋角度制限付き）・マフラー・ベレー帽リボン・チャーム・胸リボン・サッチェルバッグに合計 <strong>22本</strong> の PhysBone を組み込んでいます。走行・しゃがみ時の貫通を抑えつつ自然な揺れを実現しています。</p></article><article><h3>英語統一ボーン構造</h3><p>衣装内のボーン・オブジェクト階層はすべて英語名で統一しています。改変や他ギミック連携時も扱いやすい構造です。</p></article></div>
+<div class="three"><article><h3>MA Floor Adjuster（床位置の自動補正）</h3><p>厚底ローファーに合わせて、全10アバターの衣装Prefab内に <code>MA_FloorAdjuster</code> を事前配置済みです。足を地面にぴったり接地させ、床への沈み込みや浮きを防ぎます。他の靴や別ギミックの床補正と併用する場合は、衣装側の <code>MA_FloorAdjuster</code> を無効化してください。</p></article><article><h3>Anchor Override（光の当たり方統一）</h3><p>全10アバターの衣装ルートに <code>MA Mesh Settings</code> を設定し、各アバター素体のアンカーへ揃えています。ワールドのライトプローブ環境でも顔・体と衣装の明るさが自然に馴染みます。</p></article><article><h3>PhysBone（揺れもの設計）</h3><p>スカート裾（12列のコライダー＋角度制限付き）・マフラー・ベレー帽リボン・チャーム・胸リボン・サッチェルバッグに合計 <strong>22本</strong> の PhysBone を組み込んでいます。走行・しゃがみ時の貫通を抑えつつ自然な揺れを実現しています。</p></article></div>
 </section>
 
 <section id="textures">
@@ -158,7 +159,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 <section id="performance">
 <h2>Performance</h2>
 <p>しなの版（<code>01_オブシディアン</code> 基準）の実測値です。衣装メッシュ構造・マテリアル構成は全10アバターで共通です。</p>
-<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="row">Triangles / Tris</th><td><strong>△ 128,657</strong>（全12衣装メッシュ合計）</td></tr><tr><th scope="row">Skinned Mesh Renderers</th><td><strong>12</strong>（＋白い吐息 ParticleSystemRenderer 1）</td></tr><tr><th scope="row">Material Slots</th><td><strong>14</strong>（<code>SCR_BeretRibbon</code> が3スロット使用）</td></tr><tr><th scope="row">Unique Materials</th><td><strong>10</strong>（衣装本体10＋白い吐息1＝計11）</td></tr><tr><th scope="row">Texture Memory（VRAM概算）</th><td><strong>約 58.8 MB</strong>（57テクスチャ・最大2048px・最適化済み）</td></tr><tr><th scope="row">PhysBone Components</th><td><strong>22</strong></td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="row">Triangles / Tris</th><td><strong>△ 128,657</strong>（全12衣装メッシュ合計）</td></tr><tr><th scope="row">Skinned Mesh Renderers</th><td><strong>12</strong>（＋白い吐息 ParticleSystemRenderer 1）</td></tr><tr><th scope="row">Material Slots</th><td><strong>14</strong>（<code>SCR_BeretRibbon</code> が3スロット使用）</td></tr><tr><th scope="row">Unique Materials</th><td><strong>10</strong>（衣装本体10＋白い吐息1＝計11）</td></tr><tr><th scope="row">Texture Memory（VRAM概算）</th><td><strong>約 58.9 MB</strong><br><span class="note">57テクスチャ・最大2048px・最適化済み（VRChat実測差分：16.68 MB → 75.60 MB）</span></td></tr><tr><th scope="row">衣装単体アップロード時の Download Size</th><td><strong>約 30.7 MB</strong><br><span class="note">VRChat実測差分（うらら素体 5.76 MB → 衣装着用時 36.49 MB）</span></td></tr><tr><th scope="row">PhysBone Components</th><td><strong>22</strong></td></tr></tbody></table></div>
 <details><summary>全12衣装メッシュの三角面・マテリアル枠内訳を表示</summary><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">オブジェクト名</th><th scope="col">部位</th><th scope="col">三角面 (Tris)</th><th scope="col">マテリアル枠</th></tr></thead><tbody><tr><th scope="row"><code>SCR_Beret</code></th><td>ベレー帽</td><td>8,306</td><td>1</td></tr><tr><th scope="row"><code>SCR_BeretRibbon</code></th><td>ベレー帽リボン・ボンボン・チャーム</td><td>7,412</td><td>3</td></tr><tr><th scope="row"><code>SCR_Blouse</code></th><td>ブラウス</td><td>17,824</td><td>1</td></tr><tr><th scope="row"><code>SCR_NeckRibbon</code></th><td>胸リボン</td><td>3,364</td><td>1</td></tr><tr><th scope="row"><code>SCR_PinaforeBodice</code></th><td>ジャンスカ上身頃</td><td>5,199</td><td>1</td></tr><tr><th scope="row"><code>SCR_PinaforeSkirt</code></th><td>ジャンスカ スカート</td><td>4,207</td><td>1</td></tr><tr><th scope="row"><code>SCR_PlatformLoafers</code></th><td>厚底ローファー</td><td>15,508</td><td>1</td></tr><tr><th scope="row"><code>SCR_SatchelBag</code></th><td>サッチェルバッグ</td><td>13,639</td><td>1</td></tr><tr><th scope="row"><code>SCR_Scarf</code></th><td>マフラー</td><td>10,266</td><td>1</td></tr><tr><th scope="row"><code>SCR_Socks</code></th><td>ソックス</td><td>9,860</td><td>1</td></tr><tr><th scope="row"><code>SCR_Suspenders</code></th><td>サスペンダー</td><td>4,400</td><td>1</td></tr><tr><th scope="row"><code>SCR_TrenchCoat</code></th><td>トレンチコート</td><td>28,672</td><td>1</td></tr></tbody></table></div></details>
 </section>
 

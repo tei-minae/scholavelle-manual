@@ -99,7 +99,6 @@ GestureManager는 Unity 내부 동작 확인용 도구이며 필수 구성요소
   - MA Floor Adjuster (바닥 높이 자동 보정): 통굽 로퍼 높이에 맞춰 전 10아바타 의상 Prefab에 MA_FloorAdjuster가 기본 배치되어 있습니다. 발이 바닥에 파묻히거나 뜨는 현상을 방지합니다. 다른 신발·기믹의 바닥 보정과 충돌할 경우 의상 측 MA_FloorAdjuster를 비활성화해 주세요.
   - Anchor Override (광원 통일): 전 10아바타 의상 루트에 MA Mesh Settings를 설정해 각 아바타 소체의 앵커로 통일했습니다. 라이트 프로브 환경에서도 얼굴·몸과 의상의 밝기가 자연스럽게 어우러집니다.
   - PhysBone (흔들림 설정): 스커트 자락(12열 콜라이더 및 각도 제한 적용)·머플러·베레모 리본·참·가슴 리본·사첼백에 총 22개의 PhysBone을 구성했습니다. 달리기·앉기 시 관통을 억제하면서 자연스럽게 흔들립니다.
-  - 영문 통일 본 구조: 의상 내부 본과 오브젝트 계층은 모두 영문명으로 통일되어 있어 개변 및 타 기믹 연동 시 관리하기 쉽습니다.
 
 ■ 텍스처 교체 (점퍼스커트 무늬 없음)
 배포 데이터에는 기본 직조 패턴(체크/트위드 느낌)을 없앤 「점퍼스커트 무늬 없음(전 26색)」 교체용 BaseColor 텍스처가 동봉되어 있습니다.
@@ -112,7 +111,8 @@ GestureManager는 Unity 내부 동작 확인용 도구이며 필수 구성요소
   - Skinned Mesh Renderers: 12 (+ 하얀 입김 ParticleSystemRenderer 1)
   - Material Slots: 14 (SCR_BeretRibbon 3슬롯 사용)
   - Unique Materials: 10 (의상 본체 10 + 하얀 입김 1 = 총 11)
-  - Texture Memory (VRAM 추산): 약 58.8 MB (57개 텍스처, 최대 2048px 최적화)
+  - Texture Memory (VRAM 추산): 약 58.9 MB (57개 텍스처, 최대 2048px 최적화 / VRChat 실측 차이: 16.68 MB → 75.60 MB)
+  - 의상 단독 업로드 시 Download Size: 약 30.7 MB (VRChat 실측 차이: 우라라 소체 5.76 MB → 의상 착용 시 36.49 MB)
   - PhysBone Components: 22
 
 ■ 이용약관 및 문의처

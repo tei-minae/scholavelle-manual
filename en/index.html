@@ -37,8 +37,9 @@ td:first-child.num{text-align:center;width:44px}
 .badge{display:inline-block;font-size:11.5px;padding:2px 7px;border-radius:4px;background:#eef2f7;color:#243447;font-weight:700;margin-right:4px}
 .badge.rad{background:#f5eef0;color:#7a2e3e}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.two article{border-top:2px solid var(--line);padding-top:6px}
-.two h3{margin:8px 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.two article,.three article{border-top:2px solid var(--line);padding-top:6px}
+.two h3,.three h3{margin:8px 0}
 .steps{padding-left:24px}
 code{font-size:.88em;font-family:Consolas,"Yu Gothic",monospace;overflow-wrap:anywhere;background:#f1f3f6;padding:2px 5px;border-radius:3px}
 .small{font-size:13px;color:var(--muted)}
@@ -69,7 +70,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 #blendshapes .shape-no-results{padding:18px 0;font-size:14px}
 @media(max-width:700px){
   header{padding-top:26px}main{padding:20px 12px}section{padding:22px 16px}
-  .two,.avatar-notes{grid-template-columns:1fr;gap:14px}
+  .two,.three,.avatar-notes{grid-template-columns:1fr;gap:14px}
   th,td{padding:9px;font-size:13px}.languages{justify-content:flex-start}
   #blendshapes .shape-controls{display:block}#blendshapes label{margin-bottom:12px}
   #blendshapes select,#blendshapes input{width:100%;min-width:0}
@@ -146,7 +147,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 
 <section id="features">
 <h2>Floor Alignment, Physics &amp; Lighting</h2>
-<div class="two"><article><h3>MA Floor Adjuster</h3><p>Each of the 10 avatar prefabs includes a calibrated <code>MA_FloorAdjuster</code> matching the platform loafer sole height so feet sit cleanly on the floor. Disable <code>MA_FloorAdjuster</code> if combining with another floor-adjustment gimmick.</p></article><article><h3>Anchor Override (Unified Lighting)</h3><p><code>MA Mesh Settings</code> is pre-configured on the outfit root to share the avatar body's probe anchor, keeping skin and clothing brightness consistent under world lighting.</p></article><article><h3>PhysBone Setup</h3><p><strong>22 PhysBones</strong> are tuned across the skirt hem (12 chains with colliders and angle limits), scarf, beret ribbon, charm, neck ribbon, and satchel bag to balance natural sway with minimal clipping while running or crouching.</p></article><article><h3>English Bone Hierarchy</h3><p>All internal outfit bones and objects use clean English names for easy customization and compatibility.</p></article></div>
+<div class="three"><article><h3>MA Floor Adjuster</h3><p>Each of the 10 avatar prefabs includes a calibrated <code>MA_FloorAdjuster</code> matching the platform loafer sole height so feet sit cleanly on the floor. Disable <code>MA_FloorAdjuster</code> if combining with another floor-adjustment gimmick.</p></article><article><h3>Anchor Override (Unified Lighting)</h3><p><code>MA Mesh Settings</code> is pre-configured on the outfit root to share the avatar body's probe anchor, keeping skin and clothing brightness consistent under world lighting.</p></article><article><h3>PhysBone Setup</h3><p><strong>22 PhysBones</strong> are tuned across the skirt hem (12 chains with colliders and angle limits), scarf, beret ribbon, charm, neck ribbon, and satchel bag to balance natural sway with minimal clipping while running or crouching.</p></article></div>
 </section>
 
 <section id="textures">
@@ -158,7 +159,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 <section id="performance">
 <h2>Performance</h2>
 <p>Measured on the Shinano edition (<code>01_オブシディアン</code>). Mesh topology and material layout are shared across all 10 avatars.</p>
-<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="row">Triangles / Tris</th><td><strong>△ 128,657</strong> (total across 12 outfit meshes)</td></tr><tr><th scope="row">Skinned Mesh Renderers</th><td><strong>12</strong> (+ 1 White Breath ParticleSystemRenderer)</td></tr><tr><th scope="row">Material Slots</th><td><strong>14</strong> (<code>SCR_BeretRibbon</code> uses 3 slots)</td></tr><tr><th scope="row">Unique Materials</th><td><strong>10</strong> (10 outfit + 1 White Breath = 11 total)</td></tr><tr><th scope="row">Texture Memory (Est. VRAM)</th><td><strong>~58.8 MB</strong> (57 textures, max 2048px, optimized)</td></tr><tr><th scope="row">PhysBone Components</th><td><strong>22</strong></td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="row">Triangles / Tris</th><td><strong>△ 128,657</strong> (total across 12 outfit meshes)</td></tr><tr><th scope="row">Skinned Mesh Renderers</th><td><strong>12</strong> (+ 1 White Breath ParticleSystemRenderer)</td></tr><tr><th scope="row">Material Slots</th><td><strong>14</strong> (<code>SCR_BeretRibbon</code> uses 3 slots)</td></tr><tr><th scope="row">Unique Materials</th><td><strong>10</strong> (10 outfit + 1 White Breath = 11 total)</td></tr><tr><th scope="row">Texture Memory (Est. VRAM)</th><td><strong>~58.9 MB</strong><br><span class="note">57 textures, max 2048px, optimized (VRChat diff: 16.68 MB → 75.60 MB)</span></td></tr><tr><th scope="row">Outfit Download Size</th><td><strong>~30.7 MB</strong><br><span class="note">Measured in VRChat on Urara (base 5.76 MB → with outfit 36.49 MB)</span></td></tr><tr><th scope="row">PhysBone Components</th><td><strong>22</strong></td></tr></tbody></table></div>
 <details><summary>Show triangle &amp; material slot breakdown for all 12 outfit meshes</summary><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Object Name</th><th scope="col">Part</th><th scope="col">Triangles</th><th scope="col">Material Slots</th></tr></thead><tbody><tr><th scope="row"><code>SCR_Beret</code></th><td>Beret</td><td>8,306</td><td>1</td></tr><tr><th scope="row"><code>SCR_BeretRibbon</code></th><td>Beret Ribbon, Pompoms &amp; Charm</td><td>7,412</td><td>3</td></tr><tr><th scope="row"><code>SCR_Blouse</code></th><td>Blouse</td><td>17,824</td><td>1</td></tr><tr><th scope="row"><code>SCR_NeckRibbon</code></th><td>Neck Ribbon</td><td>3,364</td><td>1</td></tr><tr><th scope="row"><code>SCR_PinaforeBodice</code></th><td>Jumper Bodice</td><td>5,199</td><td>1</td></tr><tr><th scope="row"><code>SCR_PinaforeSkirt</code></th><td>Jumper Skirt</td><td>4,207</td><td>1</td></tr><tr><th scope="row"><code>SCR_PlatformLoafers</code></th><td>Platform Loafers</td><td>15,508</td><td>1</td></tr><tr><th scope="row"><code>SCR_SatchelBag</code></th><td>Satchel Bag</td><td>13,639</td><td>1</td></tr><tr><th scope="row"><code>SCR_Scarf</code></th><td>Scarf</td><td>10,266</td><td>1</td></tr><tr><th scope="row"><code>SCR_Socks</code></th><td>Socks</td><td>9,860</td><td>1</td></tr><tr><th scope="row"><code>SCR_Suspenders</code></th><td>Suspenders</td><td>4,400</td><td>1</td></tr><tr><th scope="row"><code>SCR_TrenchCoat</code></th><td>Trench Coat</td><td>28,672</td><td>1</td></tr></tbody></table></div></details>
 </section>
 

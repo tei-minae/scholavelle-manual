@@ -99,7 +99,6 @@ GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插�
   - MA Floor Adjuster（地面高度自动校准）: 已根据厚底乐福鞋高度为全10款模型的服装 Prefab 预设 MA_FloorAdjuster，防止双脚陷入地面或悬空。如与其他鞋履/地面校准机关同时使用，可禁用服装内的 MA_FloorAdjuster。
   - Anchor Override（光照统一）: 全10款模型的服装根节点均已配置 MA Mesh Settings，与素体共享光照锚点，确保在不同世界的 Light Probe 环境下肤色与服装明暗自然协调。
   - PhysBone（物理摆动设置）: 裙摆（12列碰撞体与角度限制）、围巾、贝雷帽蝴蝶结、挂饰、领结与斜挎包共配置 22 组 PhysBone，兼顾自然飘逸与跑动/下蹲防穿模。
-  - 全英文骨骼命名: 服装内部骨骼与层级均已统一为英文命名，便于二次改模与插件联动。
 
 ■ 替换贴图（无织纹背心裙）
 附带不含织纹/格纹肌理的「无织纹背心裙（全26色）」替换用 BaseColor 贴图，可按喜好切换为纯色质感。
@@ -112,7 +111,8 @@ GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插�
   - Skinned Mesh Renderers: 12（+ 白色哈气 ParticleSystemRenderer 1）
   - Material Slots（材质槽）: 14（SCR_BeretRibbon 使用 3 个材质槽）
   - Unique Materials（独立材质）: 10（服装本体 10 + 白色哈气 1 = 共 11）
-  - Texture Memory（显存估算）: 约 58.8 MB（57张贴图，最大 2048px，已优化尺寸）
+  - Texture Memory（显存估算）: 约 58.9 MB（57张贴图，最大 2048px，已优化尺寸／VRChat 实测差值：16.68 MB → 75.60 MB）
+  - 服装本体上传增量 Download Size: 约 30.7 MB（VRChat 实测差值：Urara 素体 5.76 MB → 穿着服装后 36.49 MB）
   - PhysBone Components: 22
 
 ■ 使用条款与联系方式

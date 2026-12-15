@@ -99,7 +99,6 @@ Simply place the bundled スコラベル_撮影雪 prefab directly under your av
   - MA Floor Adjuster: Each of the 10 avatar prefabs includes a calibrated MA_FloorAdjuster matching the platform loafer sole height so feet sit cleanly on the floor. Disable MA_FloorAdjuster if combining with another floor-adjustment gimmick.
   - Anchor Override (Unified Lighting): MA Mesh Settings is pre-configured on the outfit root to share the avatar body's probe anchor, keeping skin and clothing brightness consistent under world lighting.
   - PhysBone Setup: 22 PhysBones are tuned across the skirt hem (12 chains with colliders and angle limits), scarf, beret ribbon, charm, neck ribbon, and satchel bag to balance natural sway with minimal clipping while running or crouching.
-  - English Bone Hierarchy: All internal outfit bones and objects use clean English names for easy customization and compatibility.
 
 ■ Plain (Weave-Free) Jumper Skirt Textures
 The package includes optional weave-free (solid) Jumper Skirt BaseColor textures for all 26 colors for a cleaner minimalist look.
@@ -112,7 +111,8 @@ The package includes optional weave-free (solid) Jumper Skirt BaseColor textures
   - Skinned Mesh Renderers: 12 (+ 1 White Breath ParticleSystemRenderer)
   - Material Slots: 14 (SCR_BeretRibbon uses 3 slots)
   - Unique Materials: 10 (10 outfit + 1 White Breath = 11 total)
-  - Texture Memory (Est. VRAM): ~58.8 MB (57 textures, max 2048px, optimized)
+  - Texture Memory (Est. VRAM): ~58.9 MB (57 textures, max 2048px, optimized / VRChat diff: 16.68 MB → 75.60 MB)
+  - Outfit Download Size: ~30.7 MB (Measured in VRChat on Urara: base 5.76 MB → with outfit 36.49 MB)
   - PhysBone Components: 22
 
 ■ Terms of Use & Contact

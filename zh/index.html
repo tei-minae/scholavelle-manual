@@ -37,8 +37,9 @@ td:first-child.num{text-align:center;width:44px}
 .badge{display:inline-block;font-size:11.5px;padding:2px 7px;border-radius:4px;background:#eef2f7;color:#243447;font-weight:700;margin-right:4px}
 .badge.rad{background:#f5eef0;color:#7a2e3e}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.two article{border-top:2px solid var(--line);padding-top:6px}
-.two h3{margin:8px 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.two article,.three article{border-top:2px solid var(--line);padding-top:6px}
+.two h3,.three h3{margin:8px 0}
 .steps{padding-left:24px}
 code{font-size:.88em;font-family:Consolas,"Yu Gothic",monospace;overflow-wrap:anywhere;background:#f1f3f6;padding:2px 5px;border-radius:3px}
 .small{font-size:13px;color:var(--muted)}
@@ -69,7 +70,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 #blendshapes .shape-no-results{padding:18px 0;font-size:14px}
 @media(max-width:700px){
   header{padding-top:26px}main{padding:20px 12px}section{padding:22px 16px}
-  .two,.avatar-notes{grid-template-columns:1fr;gap:14px}
+  .two,.three,.avatar-notes{grid-template-columns:1fr;gap:14px}
   th,td{padding:9px;font-size:13px}.languages{justify-content:flex-start}
   #blendshapes .shape-controls{display:block}#blendshapes label{margin-bottom:12px}
   #blendshapes select,#blendshapes input{width:100%;min-width:0}
@@ -146,7 +147,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 
 <section id="features">
 <h2>地面校准·物理（PhysBone）·光照设置</h2>
-<div class="two"><article><h3>MA Floor Adjuster（地面高度自动校准）</h3><p>已根据厚底乐福鞋高度为全10款模型的服装 Prefab 预设 <code>MA_FloorAdjuster</code>，防止双脚陷入地面或悬空。如与其他鞋履/地面校准机关同时使用，可禁用服装内的 <code>MA_FloorAdjuster</code>。</p></article><article><h3>Anchor Override（光照统一）</h3><p>全10款模型的服装根节点均已配置 <code>MA Mesh Settings</code>，与素体共享光照锚点，确保在不同世界的 Light Probe 环境下肤色与服装明暗自然协调。</p></article><article><h3>PhysBone（物理摆动设置）</h3><p>裙摆（12列碰撞体与角度限制）、围巾、贝雷帽蝴蝶结、挂饰、领结与斜挎包共配置 <strong>22 组</strong> PhysBone，兼顾自然飘逸与跑动/下蹲防穿模。</p></article><article><h3>全英文骨骼命名</h3><p>服装内部骨骼与层级均已统一为英文命名，便于二次改模与插件联动。</p></article></div>
+<div class="three"><article><h3>MA Floor Adjuster（地面高度自动校准）</h3><p>已根据厚底乐福鞋高度为全10款模型的服装 Prefab 预设 <code>MA_FloorAdjuster</code>，防止双脚陷入地面或悬空。如与其他鞋履/地面校准机关同时使用，可禁用服装内的 <code>MA_FloorAdjuster</code>。</p></article><article><h3>Anchor Override（光照统一）</h3><p>全10款模型的服装根节点均已配置 <code>MA Mesh Settings</code>，与素体共享光照锚点，确保在不同世界的 Light Probe 环境下肤色与服装明暗自然协调。</p></article><article><h3>PhysBone（物理摆动设置）</h3><p>裙摆（12列碰撞体与角度限制）、围巾、贝雷帽蝴蝶结、挂饰、领结与斜挎包共配置 <strong>22 组</strong> PhysBone，兼顾自然飘逸与跑动/下蹲防穿模。</p></article></div>
 </section>
 
 <section id="textures">
@@ -158,7 +159,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 <section id="performance">
 <h2>Performance（性能参数）</h2>
 <p>以 Shinano 版（<code>01_オブシディアン</code>）实测为准。全10款模型的服装网格与材质结构一致。</p>
-<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="row">Triangles / Tris（三角面数）</th><td><strong>△ 128,657</strong>（全12个服装网格合计）</td></tr><tr><th scope="row">Skinned Mesh Renderers</th><td><strong>12</strong>（+ 白色哈气 ParticleSystemRenderer 1）</td></tr><tr><th scope="row">Material Slots（材质槽）</th><td><strong>14</strong>（<code>SCR_BeretRibbon</code> 使用 3 个材质槽）</td></tr><tr><th scope="row">Unique Materials（独立材质）</th><td><strong>10</strong>（服装本体 10 + 白色哈气 1 = 共 11）</td></tr><tr><th scope="row">Texture Memory（显存估算）</th><td><strong>约 58.8 MB</strong>（57张贴图，最大 2048px，已优化尺寸）</td></tr><tr><th scope="row">PhysBone Components</th><td><strong>22</strong></td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="row">Triangles / Tris（三角面数）</th><td><strong>△ 128,657</strong>（全12个服装网格合计）</td></tr><tr><th scope="row">Skinned Mesh Renderers</th><td><strong>12</strong>（+ 白色哈气 ParticleSystemRenderer 1）</td></tr><tr><th scope="row">Material Slots（材质槽）</th><td><strong>14</strong>（<code>SCR_BeretRibbon</code> 使用 3 个材质槽）</td></tr><tr><th scope="row">Unique Materials（独立材质）</th><td><strong>10</strong>（服装本体 10 + 白色哈气 1 = 共 11）</td></tr><tr><th scope="row">Texture Memory（显存估算）</th><td><strong>约 58.9 MB</strong><br><span class="note">57张贴图，最大 2048px，已优化尺寸（VRChat 实测差值：16.68 MB → 75.60 MB）</span></td></tr><tr><th scope="row">服装本体上传增量 Download Size</th><td><strong>约 30.7 MB</strong><br><span class="note">VRChat 实测差值（Urara 素体 5.76 MB → 穿着服装后 36.49 MB）</span></td></tr><tr><th scope="row">PhysBone Components</th><td><strong>22</strong></td></tr></tbody></table></div>
 <details><summary>展开查看全部12个服装网格的三角面与材质槽明细</summary><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">对象名称</th><th scope="col">部位</th><th scope="col">三角面 (Tris)</th><th scope="col">材质槽</th></tr></thead><tbody><tr><th scope="row"><code>SCR_Beret</code></th><td>贝雷帽</td><td>8,306</td><td>1</td></tr><tr><th scope="row"><code>SCR_BeretRibbon</code></th><td>贝雷帽蝴蝶结·毛球·挂饰</td><td>7,412</td><td>3</td></tr><tr><th scope="row"><code>SCR_Blouse</code></th><td>衬衫</td><td>17,824</td><td>1</td></tr><tr><th scope="row"><code>SCR_NeckRibbon</code></th><td>胸前蝴蝶结</td><td>3,364</td><td>1</td></tr><tr><th scope="row"><code>SCR_PinaforeBodice</code></th><td>背心裙上身</td><td>5,199</td><td>1</td></tr><tr><th scope="row"><code>SCR_PinaforeSkirt</code></th><td>背心裙裙摆</td><td>4,207</td><td>1</td></tr><tr><th scope="row"><code>SCR_PlatformLoafers</code></th><td>厚底乐福鞋</td><td>15,508</td><td>1</td></tr><tr><th scope="row"><code>SCR_SatchelBag</code></th><td>斜挎剑桥包</td><td>13,639</td><td>1</td></tr><tr><th scope="row"><code>SCR_Scarf</code></th><td>围巾</td><td>10,266</td><td>1</td></tr><tr><th scope="row"><code>SCR_Socks</code></th><td>袜子</td><td>9,860</td><td>1</td></tr><tr><th scope="row"><code>SCR_Suspenders</code></th><td>背带</td><td>4,400</td><td>1</td></tr><tr><th scope="row"><code>SCR_TrenchCoat</code></th><td>风衣</td><td>28,672</td><td>1</td></tr></tbody></table></div></details>
 </section>
 
