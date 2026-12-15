@@ -111,8 +111,8 @@ The package includes optional weave-free (solid) Jumper Skirt BaseColor textures
   - Skinned Mesh Renderers: 12 (+ 1 White Breath ParticleSystemRenderer)
   - Material Slots: 14 (SCR_BeretRibbon uses 3 slots)
   - Unique Materials: 10 (10 outfit + 1 White Breath = 11 total)
-  - Texture Memory (Est. VRAM): ~58.9 MB (57 textures, max 2048px, optimized / VRChat diff: 16.68 MB → 75.60 MB)
-  - Outfit Download Size: ~30.7 MB (Measured in VRChat on Urara: base 5.76 MB → with outfit 36.49 MB)
+  - Texture Memory (Est. VRAM): ~58.9 MB (57 textures, max 2048px, optimized)
+  - Outfit Download Size: ~30.7 MB
   - PhysBone Components: 22
 
 ■ Terms of Use & Contact

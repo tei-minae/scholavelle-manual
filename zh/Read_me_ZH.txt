@@ -111,8 +111,8 @@ GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插�
   - Skinned Mesh Renderers: 12（+ 白色哈气 ParticleSystemRenderer 1）
   - Material Slots（材质槽）: 14（SCR_BeretRibbon 使用 3 个材质槽）
   - Unique Materials（独立材质）: 10（服装本体 10 + 白色哈气 1 = 共 11）
-  - Texture Memory（显存估算）: 约 58.9 MB（57张贴图，最大 2048px，已优化尺寸／VRChat 实测差值：16.68 MB → 75.60 MB）
-  - 服装本体上传增量 Download Size: 约 30.7 MB（VRChat 实测差值：Urara 素体 5.76 MB → 穿着服装后 36.49 MB）
+  - Texture Memory（显存估算）: 约 58.9 MB（57张贴图，最大 2048px，已优化尺寸）
+  - 服装本体上传增量 Download Size: 约 30.7 MB
   - PhysBone Components: 22
 
 ■ 使用条款与联系方式

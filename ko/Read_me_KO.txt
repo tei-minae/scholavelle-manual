@@ -111,8 +111,8 @@ GestureManager는 Unity 내부 동작 확인용 도구이며 필수 구성요소
   - Skinned Mesh Renderers: 12 (+ 하얀 입김 ParticleSystemRenderer 1)
   - Material Slots: 14 (SCR_BeretRibbon 3슬롯 사용)
   - Unique Materials: 10 (의상 본체 10 + 하얀 입김 1 = 총 11)
-  - Texture Memory (VRAM 추산): 약 58.9 MB (57개 텍스처, 최대 2048px 최적화 / VRChat 실측 차이: 16.68 MB → 75.60 MB)
-  - 의상 단독 업로드 시 Download Size: 약 30.7 MB (VRChat 실측 차이: 우라라 소체 5.76 MB → 의상 착용 시 36.49 MB)
+  - Texture Memory (VRAM 추산): 약 58.9 MB (57개 텍스처, 최대 2048px 최적화)
+  - 의상 단독 업로드 시 Download Size: 약 30.7 MB
   - PhysBone Components: 22
 
 ■ 이용약관 및 문의처

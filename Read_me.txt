@@ -111,8 +111,8 @@ GestureManagerはUnity内での動作確認用です。衣装を使用するた�
   - Skinned Mesh Renderers: 12（＋白い吐息 ParticleSystemRenderer 1）
   - Material Slots: 14（SCR_BeretRibbon が3スロット使用）
   - Unique Materials: 10（衣装本体10＋白い吐息1＝計11）
-  - Texture Memory（VRAM概算）: 約 58.9 MB（57テクスチャ・最大2048px・最適化済み／VRChat実測差分：16.68 MB → 75.60 MB）
-  - 衣装単体アップロード時の Download Size: 約 30.7 MB（VRChat実測差分：うらら素体 5.76 MB → 衣装着用時 36.49 MB）
+  - Texture Memory（VRAM概算）: 約 58.9 MB（57テクスチャ・最大2048px・最適化済み）
+  - 衣装単体アップロード時の Download Size: 約 30.7 MB
   - PhysBone Components: 22
 
 ■ 利用規約・お問い合わせ
