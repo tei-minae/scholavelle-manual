@@ -79,12 +79,12 @@ GestureManagerはUnity内での動作確認用です。衣装を使用するた�
   [小物・オンオフ / Items] ベレー帽・頭飾り / Beret (SCRHeadAccessoriesOn / トグル): ベレー帽・リボン・チャームの表示を ON / OFF します（初期値 ON）。
   [小物・オンオフ / Items] ベレー帽耳出し / Beret Back (SCRBeretEarOut / ラジアル): ケモ耳や髪型に合わせてベレー帽の位置を後方へ滑らかにずらします。
   [小物・オンオフ / Items] バッグ / Bag (SCRBagOn / トグル): 肩掛けバッグの表示を ON / OFF します（初期値 ON）。
-  [衣装調整 / Adjust] コート袖細め / Coat Sleeve (SCR_Coat_SleeveSlim / ラジアル): トレンチコートの袖幅を細めに絞ります。
+  [衣装調整 / Adjust] 袖細め / Sleeve Slim (SCR_Coat_SleeveSlim / ラジアル): コートとブラウスの袖を1つのラジアルで同時に細くします。0で元の袖幅、100で最も細くなります。
   [衣装調整 / Adjust] コート腰細め / Coat Waist (SCR_Coat_WaistSlim / ラジアル): トレンチコートのウエストラインを細めに整えます。
   [衣装調整 / Adjust] コート襟狭め / Coat Collar (SCR_Coat_CollarNarrow / ラジアル): マフラー非着用時などに、コートの襟元を狭く整えます。
   [衣装調整 / Adjust] マフラー下 / Scarf Down (SCR_Scarf_FrontDown / ラジアル): マフラー前側の高さを下げ、口元や顎まわりを見やすく調整します。
   [衣装調整 / Adjust] マフラー幅 / Scarf Slim (SCR_Scarf_WidthNarrow / ラジアル): マフラーの横幅を細めに調整します。
-  [衣装調整 / Adjust] ブラウス袖 / Blouse Slim (SCR_Blouse_SleeveSlim / ラジアル): ブラウスの袖幅を細めに調整します。
+  [衣装調整 / Adjust] バッグ上げ / Bag Up (SCR_Bag_UP / ラジアル): 肩掛けバッグの高さを調整します。0で元の位置、100で最も高くなります。
   [衣装調整 / Adjust] バッグ内側 / Bag In (SCR_Bag_IN / ラジアル): バッグ本体と肩帯を体の内側寄りへ調整します。
   [衣装調整 / Adjust] バッグ角度 / Bag Angle (SCR_Bag_Angle / ラジアル): バッグの傾き角度を微調整します。
   [撮影雪] 雪を降らせる / Snowfall (SKR_PhotoSnow_On / トグル): 周囲に粉雪パーティクルを降らせます（Scholavelle_PhotoSnow 配置時）。
@@ -101,7 +101,7 @@ GestureManagerはUnity内での動作確認用です。衣装を使用するた�
   1. UnityのHierarchyで、アバター本体の腕のボーンをたどり、持たせたい側の手のボーン（左手または右手の Hand）を探します。ボーン名はアバターによって異なります。
   2. Projectから SCR_HandBag.prefab をその手のボーンにドラッグし、直下の子にします。
   3. 持ち手の中央が原点です。Transformの Position と Rotation を調整し、持ち手を指の内側に合わせます。手を握るポーズで指の食い込みや隙間を確認してください。
-  【肩掛けバッグを隠すには】スコラベルの 小物・オンオフ / Items → バッグ / Bag をOFFにします。手持ち版は手のボーンに追従する独立した Mesh Renderer です。バッグの表示切替・内側・角度のメニューは肩掛け版にのみ作用します。
+  【肩掛けバッグを隠すには】スコラベルの 小物・オンオフ / Items → バッグ / Bag をOFFにします。手持ち版は手のボーンに追従する独立した Mesh Renderer です。バッグの表示切替・高さ・内側・角度のメニューは肩掛け版にのみ作用します。
 
 ■ 撮影雪・風・白い吐息ギミック
 ※衣装Prefabとは別に「Scholavelle_PhotoSnow」Prefabの手動追加が必要です。
