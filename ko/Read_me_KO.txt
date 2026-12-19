@@ -54,6 +54,13 @@ GestureManager는 Unity 내부 동작 확인용 도구이며 필수 구성요소
     소체의 Toe_heels를 100으로 설정해 주세요. 가슴 크기(Breasts_big / Breasts_flat)는 MA Blendshape Sync로 자동 연동됩니다.
   [에쿠 (Eku)] Floor: -15.6 mm | Sync: Breast_big, Breast_big_inside, Breast_inside, Breast_small, Foot_heels
     소체의 Foot_heels를 100으로 설정해 주세요(양말과 자동 동기화). 관통 방지를 위해 소체의 Spats는 비표시를 권장합니다.
+    에쿠의 의상 교체용 프리팹(Eku_Dressup 등)은 소체의 Foot_heels 기본값이 0입니다. 양말이 로퍼 앞코를 뚫고 나오면 다음 순서로 소체 설정을 변경해 주세요.
+    1. Unity의 Hierarchy에서 에쿠 아바타를 펼치고 바로 아래에 있는 Body_base를 선택합니다.
+    2. Inspector의 Skinned Mesh Renderer에서 BlendShapes를 펼칩니다.
+    3. Foot_heels를 100으로 설정합니다. Foot_highheels는 0으로 유지해 주세요.
+    MA Blendshape Sync가 소체의 값을 양말(SCR_Socks)에 자동으로 반영합니다. 양말 쪽 값만 변경하면 소체에 설정된 값으로 돌아갑니다.
+    설정 방법 및 비교 이미지
+    https://tei-minae.github.io/scholavelle-manual/ko/#eku-foot-heels
   [미리암 (Miriam)] Floor: +9.6 mm | Sync: Breast, Foot_heel
     소체의 Foot_heel을 100으로 설정해 주세요. 베레모에는 헤어에 맞춘 Miriam_hair가 기본 적용되어 있습니다.
   [우라라 (Urara)] Floor: -15.4 mm | Sync: Breast_Big, Breast_Small, Toe_Heels

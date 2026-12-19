@@ -54,6 +54,13 @@ GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插�
     请将素体的 Toe_heels 设为 100。胸部形态（Breasts_big / Breasts_flat）已通过 MA Blendshape Sync 自动联动。
   [Eku（艾库） (Eku)] Floor: -15.6 mm | Sync: Breast_big, Breast_big_inside, Breast_inside, Breast_small, Foot_heels
     请将素体的 Foot_heels 设为 100（将与袜子自动同步）。为防止穿模，建议隐藏素体的 Spats。
+    艾库的换装预制体（如 Eku_Dressup）中，素体的 Foot_heels 默认值为 0。如果袜子穿出鞋头，请按以下步骤调整素体设置。
+    1. 在 Unity 的 Hierarchy 中展开艾库模型，选择根节点下的 Body_base。
+    2. 在 Inspector 的 Skinned Mesh Renderer 中展开 BlendShapes。
+    3. 将 Foot_heels 设为 100，Foot_highheels 保持为 0。
+    MA Blendshape Sync 会将素体上的数值自动同步到袜子（SCR_Socks）。如果只调整袜子上的数值，它会恢复为素体上的设定值。
+    设置步骤与对比图
+    https://tei-minae.github.io/scholavelle-manual/zh/#eku-foot-heels
   [Miriam（米莉亚姆） (Miriam)] Floor: +9.6 mm | Sync: Breast, Foot_heel
     请将素体的 Foot_heel 设为 100。贝雷帽已默认应用适配发型的 Miriam_hair 形态键。
   [Urara（丽） (Urara)] Floor: -15.4 mm | Sync: Breast_Big, Breast_Small, Toe_Heels

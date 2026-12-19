@@ -54,6 +54,13 @@ Socks are matched to each palette using White or three Black shades (Deep / Char
     Set Toe_heels on the avatar body to 100. Chest shapes (Breasts_big / Breasts_flat) sync automatically via MA Blendshape Sync.
   [Eku (Eku)] Floor: -15.6 mm | Sync: Breast_big, Breast_big_inside, Breast_inside, Breast_small, Foot_heels
     Set Foot_heels on the body to 100 (synced with socks). Hiding the base Spats mesh is recommended to prevent clipping.
+    Eku’s dress-up prefabs, including Eku_Dressup, have Foot_heels set to 0 by default. If the socks show through the toes of the loafers, adjust the setting on the avatar’s body.
+    1. In Unity’s Hierarchy, expand the Eku avatar and select Body_base directly under it.
+    2. In the Inspector, open BlendShapes under Skinned Mesh Renderer.
+    3. Set Foot_heels to 100. Leave Foot_highheels at 0.
+    MA Blendshape Sync automatically copies the value from the body to the socks (SCR_Socks). If you adjust only the sock slider, it returns to the value on the body.
+    See the steps and comparison
+    https://tei-minae.github.io/scholavelle-manual/en/#eku-foot-heels
   [Miriam (Miriam)] Floor: +9.6 mm | Sync: Breast, Foot_heel
     Set Foot_heel on the body to 100. The beret has Miriam_hair pre-applied to fit Miriam's hairstyle.
   [Urara (Urara)] Floor: -15.4 mm | Sync: Breast_Big, Breast_Small, Toe_Heels

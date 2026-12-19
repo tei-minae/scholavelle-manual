@@ -54,6 +54,13 @@ GestureManagerはUnity内での動作確認用です。衣装を使用するた�
     素体側の Toe_heels を 100 に設定してください。胸サイズ（Breasts_big / Breasts_flat）は MA Blendshape Sync で自動連動します。
   [エク (Eku)] Floor: -15.6 mm | Sync: Breast_big, Breast_big_inside, Breast_inside, Breast_small, Foot_heels
     素体側の Foot_heels を 100 に設定してください（靴下へ自動同期されます）。素体の Spats は貫通防止のため非表示を推奨します。
+    エクの着せ替え用Prefab（Eku_Dressup など）では、素体の Foot_heels の初期値が0です。靴下がつま先からはみ出す場合は、次の手順で素体の設定を変更してください。
+    1. UnityのHierarchyでエク本体を展開し、直下の Body_base を選択します。
+    2. Inspectorで Skinned Mesh Renderer の BlendShapes を開きます。
+    3. Foot_heels を 100 に設定します。Foot_highheels は0のままにしてください。
+    MA Blendshape Sync が素体の値を靴下（SCR_Socks）に自動で反映します。靴下側だけを変更すると、素体側の値に戻ります。
+    設定手順と比較画像
+    https://tei-minae.github.io/scholavelle-manual/#eku-foot-heels
   [ミリアム (Miriam)] Floor: +9.6 mm | Sync: Breast, Foot_heel
     素体側の Foot_heel を 100 に設定してください。ベレー帽には髪型に合わせた Miriam_hair が初期適用されています。
   [うらら (Urara)] Floor: -15.4 mm | Sync: Breast_Big, Breast_Small, Toe_Heels
