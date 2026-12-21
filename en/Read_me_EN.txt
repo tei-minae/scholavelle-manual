@@ -123,7 +123,7 @@ The package includes optional weave-free (solid) Jumper Skirt BaseColor textures
   3. Verify that SCR_PinaforeBodice, SCR_PinaforeSkirt, and SCR_Suspenders reflect the updated material.
 
 ■ Performance
-  - Triangles / Tris: △ 128,657 (total across 12 outfit meshes)
+  - Triangles / Tris: △ 128,681 (total across 12 outfit meshes)
   - Skinned Mesh Renderers: 12 (+ 1 White Breath ParticleSystemRenderer)
   - Material Slots: 14 (SCR_BeretRibbon uses 3 slots)
   - Unique Materials: 10 (10 outfit + 1 White Breath = 11 total)

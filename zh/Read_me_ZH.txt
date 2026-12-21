@@ -123,7 +123,7 @@ GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插�
   3. 确认 SCR_PinaforeBodice、SCR_PinaforeSkirt 与 SCR_Suspenders 已应用该材质即可。
 
 ■ Performance（性能参数）
-  - Triangles / Tris（三角面数）: △ 128,657（全12个服装网格合计）
+  - Triangles / Tris（三角面数）: △ 128,681（全12个服装网格合计）
   - Skinned Mesh Renderers: 12（+ 白色哈气 ParticleSystemRenderer 1）
   - Material Slots（材质槽）: 14（SCR_BeretRibbon 使用 3 个材质槽）
   - Unique Materials（独立材质）: 10（服装本体 10 + 白色哈气 1 = 共 11）

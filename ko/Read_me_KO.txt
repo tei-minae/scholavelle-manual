@@ -123,7 +123,7 @@ GestureManager는 Unity 내부 동작 확인용 도구이며 필수 구성요소
   3. SCR_PinaforeBodice·SCR_PinaforeSkirt·SCR_Suspenders에 적용되었는지 확인합니다.
 
 ■ Performance
-  - Triangles / Tris: △ 128,657 (전 12개 의상 메시 합계)
+  - Triangles / Tris: △ 128,681 (전 12개 의상 메시 합계)
   - Skinned Mesh Renderers: 12 (+ 하얀 입김 ParticleSystemRenderer 1)
   - Material Slots: 14 (SCR_BeretRibbon 3슬롯 사용)
   - Unique Materials: 10 (의상 본체 10 + 하얀 입김 1 = 총 11)

@@ -134,7 +134,7 @@ GestureManagerはUnity内での動作確認用です。衣装を使用するた�
   3. SCR_PinaforeBodice・SCR_PinaforeSkirt・SCR_Suspenders に適用されていることを確認します。
 
 ■ Performance
-  - Triangles / Tris: △ 128,657（全12衣装メッシュ合計）
+  - Triangles / Tris: △ 128,681（全12衣装メッシュ合計）
   - Skinned Mesh Renderers: 12（＋白い吐息 ParticleSystemRenderer 1）
   - Material Slots: 14（SCR_BeretRibbon が3スロット使用）
   - Unique Materials: 10（衣装本体10＋白い吐息1＝計11）
