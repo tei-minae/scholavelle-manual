@@ -1,15 +1,15 @@
 Scholavelle 使用说明书
 ================================================
 
-支持全10款模型、共26种配色，可通过轮盘菜单一键切换风衣、背心裙（连衣背带裙）、吊带裙三种穿搭风格。
+支持全12款模型、共26种配色，可通过轮盘菜单一键切换风衣、背心裙（连衣背带裙）、吊带裙三种穿搭风格。
 除饰品开关与8项版型微调外，还附带适合摄影的降雪、前景虚化雪、风力（联动骨骼摆动）与白色哈气机关。
 
 ■ 导入服装
   1. 在 VCC 的 VRChat 模型 Unity 工程中，先安装 Modular Avatar 与 lilToon。
   2. 导入与您使用的模型对应的 unitypackage。
   3. 查看下方「各模型设置」，提前调整素体的高跟形态键或隐藏指定部件（如 Wendy 的 Clothes_chest、Milltina 的 (Wear bra)Breasts_Cow = 0 等）。
-  4. 从默认配色 Assets/Scholavelle_（模型名）/Prefabs/01_Obsidian.prefab，或存放其余25色（02～26）的 Prefabs/ColorVariants/ 中选择1个喜欢的配色 Prefab，直接拖放到模型根节点下方。请勿同时放置多个配色。
-  5. 【可选·独立 Prefab】如需使用摄影用降雪、风力与白色哈气机关，需在服装 Prefab 之外，额外将 Assets/Scholavelle_（模型名）/Prefabs/Scholavelle_PhotoSnow.prefab 并列放置到模型根节点下方（不要放进服装 Prefab 内部）。
+  4. 将 Assets/M.T.P_/Scholavelle_（模型名）/Prefabs/01_Obsidian.prefab 放在模型根节点下。若要使用其他配色，可从 Prefabs/ColorVariants/ 中选择对应的 Prefab 替换它。一次只放置一种配色。
+  5. 【可选·独立 Prefab】如需使用摄影用降雪、风力与白色哈气机关，需在服装 Prefab 之外，额外将 Assets/M.T.P_/Scholavelle_（模型名）/Prefabs/Scholavelle_PhotoSnow.prefab 并列放置到模型根节点下方（不要放进服装 Prefab 内部）。
   6. 在 GestureManager 或 VRChat 中打开 スコラベル / Scholavelle 专用菜单即可操作。
 
   [层级示例]
@@ -20,7 +20,7 @@ Scholavelle 使用说明书
 GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插件。厚底乐福鞋的地面高度校准（MA Floor Adjuster）与光照统一（Anchor Override）已在所有服装 Prefab 中预设完成。
 
 ■ 全26种配色一览
-全10款模型版本均包含以下全部26种配色的 Prefab。以 Prefabs/01_Obsidian.prefab 为基准，02～26 作为仅替换材质的 Prefab Variant 收录在 Prefabs/ColorVariants/ 文件夹内。
+Scholavelle 共有 26 种配色。请在各模型的 Prefabs 文件夹内查看 01_Obsidian.prefab，如果有 ColorVariants 子文件夹，还可在其中选择其他配色。凪的示例使用 01 黑曜石。
   01: Obsidian (黑曜石)  |  白色
   02: Iris (鸢尾紫)  |  白色
   03: Charcoal (炭灰)  |  黑色（炭黑）
@@ -47,7 +47,7 @@ GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插�
   24: Terracotta (陶土棕)  |  黑色（漆黑）
   25: Cranberry (蔓越莓红)  |  黑色（漆黑）
   26: Saffron (藏红花黄)  |  黑色（漆黑）
-袜子已按各配色的整体风格分配了白色及3种黑色阶（Deep / Charcoal / Jet）。您也可以在 SCR_Socks 上自由替换为 Assets/Scholavelle_（模型名）/Materials/ 中的其他袜子材质。
+袜子已按各配色的整体风格分配了白色及3种黑色阶（Deep / Charcoal / Jet）。您也可以在 SCR_Socks 上自由替换为 Assets/M.T.P_/Scholavelle_（模型名）/Materials/ 中的其他袜子材质。
 
 ■ 各模型设置与 MA Blendshape Sync 对应
   [Shinano（信浓） (Shinano)] Floor: -10.2 mm | Sync: Breasts_big, Breasts_flat
@@ -77,6 +77,69 @@ GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插�
     请将素体的 Foot_heel 设为 70，并务必将 (Wear bra)Breasts_Cow 设为 0（保持默认 100 会导致穿模）。贝雷帽已默认应用 Milltina_hair 形态键。
   [SiuSiu (SiuSiu)] Floor: +18.7 mm | Sync: breasts_big, breasts_bra, breasts_bra2, breasts_small, slim_back
     请隐藏素体自带的服装部件（Costume_Cloth* 等）。若在部分姿势下出现穿模，可调整素体上的 shrink_hip_lower2–4 / shrink_leg_upper1。
+  [Lapwing]  MA Floor Adjuster -5.0 mm  |  MA Blendshape Sync 无
+    在 Unity 的 Hierarchy 中展开 LapwingBody，依次选择各网格并打开 Inspector → Skinned Mesh Renderer → BlendShapes。
+    1. 将 Body2 的 footHighHeel 设为 18，toeShrink 设为 100。保持素体自带的袜子 Sox 隐藏。
+    2. 将 Underwear 的 topHide 设为 100。使用默认马尾发型时，也请将 HairPony 的 ribbon_hide 设为 100。
+    3. 从 Scholavelle_Lapwing/Prefabs 中选择一种配色，将该服装 Prefab 直接放在 LapwingBody 下。
+    请将 SCR_Socks 的 footHighHeel 和 Short 都保持在 100。袜子不会与素体的鞋跟设置自动同步。
+    SCR_Beret 的 Lapwing_hair 默认为 100，为马尾留出空间。 素体的 upperChestFlat 与服装的 Chest_Fit 也不会自动同步。
+
+    皮肤穿模时可参考的 Body2 设置
+    试穿示例中，将以下各项均设为 100，以隐藏服装下方的皮肤。shoulderRound 保持默认值 69.3。
+    - 肩部和手臂  |  shoulderHide1, shoulderHide2, upperArmHide1, upperArmHide2, upperArmHide3, elbowHide, lowerArmHide
+    - 胸部和躯干  |  upperChestHide1, upperChestHide2, upperChestSideHide, lowerChestHide, spineHide
+    - 胯部  |  upperHipHide, upperHipHide2, upperHipHide3
+
+    Lapwing 肩包
+    切换穿搭时，SCR_SatchelBag 的 Down 会自动变化，肩带和包身一起下移。全部 26 种配色使用相同设置。
+    穿搭  |  Down（自动）  |  相对 Down 0% 的下移量
+    风衣  |  0%  |  0 mm
+    背心裙  |  34%  |  7.6 mm
+    吊带裙  |  50%  |  11.2 mm
+    如果肩带悬空，请将 衣装調整 / Adjust → バッグ上げ / Bag Up 调回 0，恢复当前穿搭的默认高度。
+    将 Scholavelle_PhotoSnow 与服装 Prefab 放在同一层级，然后开启 撮影雪 → 風を吹かせる (Wind)。HairPony 的马尾摆动较大，刘海仅轻微摆动。
+    https://tei-minae.github.io/scholavelle-manual/zh/#lapwing
+
+  [凪（Nagi）]  MA Floor Adjuster -58.3 mm  |  MA Blendshape Sync  front_chest_big, front_chest_small
+    在 Unity 的 Project 窗口中，将 Assets/Nagi/prefab/Nagi_costom.prefab 拖入 Hierarchy。如果场景中已经有这个换装用模型，直接使用即可。
+    换装用 Prefab 默认隐藏 ribbon、shoes 和 sweater。如果仍能看到原装衣物，请关闭这三个对象。
+
+    1. 设置素体和头发
+    在 Hierarchy 中展开 Nagi_costom，选中 nagi_body，在 Inspector 中打开 Skinned Mesh Renderer → BlendShapes。前发和后发也要在各自的网格上分别设置。
+    nagi_body → toe_highheel = 80
+    hair_front / hair_back → for_hat = 100
+    SCR_Socks → toe_highheel = 100, Short = 0
+    素体与袜子的鞋跟设置值不同。nagi_body 的 toe_highheel2 和 toe_bend 保持为 0。SCR_Socks 的 toe_highheel 不与素体同步，请保持默认值 100，Short 保持为 0。
+    将 nagi_body 上的以下 8 项全部设为 100。肩部形态键中的 sholder 是素体使用的拼写。
+    躯干与胸部  |  hide_spine, hide_chest
+    肩部  |  hide_sholder_L, hide_sholder_R
+    上臂  |  hide_upper_arm_L, hide_upper_arm_R
+    前臂  |  hide_lower_arm_L, hide_lower_arm_R
+
+    2. 放置服装和摄影特效
+    Assets/M.T.P_/Scholavelle_Nagi/Prefabs/
+    将 01_Obsidian.prefab 直接拖到 Nagi_costom 根节点下。一次只放置一种配色的服装。
+    如需降雪、风和白色哈气效果，请将 Scholavelle_PhotoSnow.prefab 也放在同一个根节点下，与服装并列。
+    厚底乐福鞋的 MA Floor Adjuster 已设为 −58.3 mm。请避免与其他地面高度校准功能叠加使用。
+    在 nagi_body 上使用 front_chest_big 或 front_chest_small 调整胸部大小。MA Blendshape Sync 会将设置同步到风衣、衬衫、领结、围巾、背心裙上身、裙摆和背带共 7 个部位。
+    在 Items → Beret Back 中将帽子往后移时，SCR_BeretRibbon 的 Beret_back 也会联动。如果默认头发穿出帽子，请确认前发与后发的 for_hat 均已设为 100。
+
+    3. 切换穿搭
+    在 Gesture Manager 或 VRChat 中打开 Scholavelle → Style。切换穿搭时，包的肩带和围巾会自动调整。
+    以下数值供核对，无需手动设置。SCR_Blouse 上对应穿搭的形态键会自动设为 100，另外两个适配键会设为 0。
+    风衣 · 衬衫 Pinafore_fit = 100 · 肩包 PinaforeFit = 0 · 围巾 WithoutCoat_Fit = 0
+    背心裙 · 衬衫 JumperSkirt_Fit = 100 · 肩包 PinaforeFit = 70 · 围巾 WithoutCoat_Fit = 100
+    吊带裙 · 衬衫 Blouse_and_skirt_fit = 100 · 肩包 PinaforeFit = 71 · 围巾 WithoutCoat_Fit = 100
+    https://tei-minae.github.io/scholavelle-manual/zh/#nagi
+
+  [辉夜 / Kaguya]  MA Floor Adjuster 0.0 mm  |  MA Blendshape Sync  Breast_small_____胸_小, Breast_big(limit), Breast_Big_____胸_大(mizuki), Breast_yose_____胸_寄せ, Waist_thin_____腰_細く, Foot_heel_OFF_____足_ヒールオフ, Foot_Hiheel_____足_ハイヒール
+    ※ 请勿使用完整版 kaguya.prefab（已占用 250 / 256 bits 参数内存），追加本服装会导致上传失败。
+    ・kaguya limit.prefab（推荐）：保留基础功能（剩余 133 bits）
+    ・kaguya none.prefab：精简轻量版（剩余 248 bits）
+    上传前请隐藏 kaguya_cloth（或设为 EditorOnly／删除）；如需隐藏尾巴 tail_mofu9 同理。
+    请从 Assets/M.T.P_/Scholavelle_Kaguya/Prefabs/ 选择 1 个颜色 Prefab（以及可选的 Scholavelle_PhotoSnow.prefab）放到素体直属层级下。
+    https://tei-minae.github.io/scholavelle-manual/zh/#kaguya
 
 ■ 使用专用轮盘菜单
   [着こなし / Style] コート / Coat (SCROutfitStyle = 0 / 开关): 切换为身穿风衣的默认造型。
@@ -104,7 +167,7 @@ GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插�
 ■ 摄影降雪·风力·白色哈气机关
 ※ 需在服装 Prefab 之外单独手动添加「Scholavelle_PhotoSnow」Prefab。
   1. 先将所选配色的服装 Prefab（例: 01_Obsidian）拖放到模型根节点下方。
-  2. 接着将 Assets/Scholavelle_（模型名）/Prefabs/Scholavelle_PhotoSnow.prefab 与服装 Prefab 并列拖放到同一模型根节点下方（勿放进服装内部）。
+  2. 接着将 Assets/M.T.P_/Scholavelle_（模型名）/Prefabs/Scholavelle_PhotoSnow.prefab 与服装 Prefab 并列拖放到同一模型根节点下方（勿放进服装内部）。
   3. Modular Avatar 与附带的 NDMF 插件（ScholavellePhotoWind）会自动构建菜单与动画，添加 スコラベル / Scholavelle → 撮影雪。
   - 细雪与前景虚化雪（Snowfall / Bokeh）: 开启 雪を降らせる / Snowfall 即可飘落细腻粉雪；再开启 前ぼけを追加 / Bokeh 可叠加富有镜头感的前景虚化雪花。
   - 联动风力机关（Wind / Wind Dir）: 开启 風を吹かせる 并操作 風向き・強さ（双轴控制），不仅会改变雪花飘落方向，还会同步吹动裙摆、围巾、贝雷帽蝴蝶结/挂饰、领结及头发 PhysBone。
@@ -112,8 +175,8 @@ GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插�
   - 轻量化提示: 如不需要摄影特效或希望减小上传体积，可不放置（或设为 EditorOnly）Scholavelle_PhotoSnow Prefab，服装本体可独立正常运行。
 
 ■ 地面校准·物理（PhysBone）·光照设置
-  - MA Floor Adjuster（地面高度自动校准）: 已根据厚底乐福鞋高度为全10款模型的服装 Prefab 预设 MA_FloorAdjuster，防止双脚陷入地面或悬空。如与其他鞋履/地面校准机关同时使用，可禁用服装内的 MA_FloorAdjuster。
-  - Anchor Override（光照统一）: 全10款模型的服装根节点均已配置 MA Mesh Settings，与素体共享光照锚点，确保在不同世界的 Light Probe 环境下肤色与服装明暗自然协调。
+  - MA Floor Adjuster（地面高度自动校准）: 已根据厚底乐福鞋高度为全12款模型的服装 Prefab 预设 MA_FloorAdjuster，防止双脚陷入地面或悬空。如与其他鞋履/地面校准机关同时使用，可禁用服装内的 MA_FloorAdjuster。
+  - Anchor Override（光照统一）: 全12款模型的服装根节点均已配置 MA Mesh Settings，与素体共享光照锚点，确保在不同世界的 Light Probe 环境下肤色与服装明暗自然协调。
   - PhysBone（物理摆动设置）: 裙摆（12列碰撞体与角度限制）、围巾、贝雷帽蝴蝶结、挂饰、领结与斜挎包共配置 22 组 PhysBone，兼顾自然飘逸与跑动/下蹲防穿模。
 
 ■ 替换贴图（无织纹背心裙）
@@ -135,4 +198,4 @@ GestureManager 仅用于在 Unity 内测试，并非使用本服装的必需插�
 本商品的使用条款详见随附的使用条款 PDF（日语、英语、韩语、简体中文，基于 VN3 许可协议 Ver. 1.10），使用前请务必阅读 PDF 全文（以日文原文为准）。
 
 权利人：＠tei.minae ／ 联系方式：fumfum00z2@gmail.com
-Scholavelle 使用说明书 · 权利人 ＠tei.minae · 更新日期 2026年12月15日
+Scholavelle 使用说明书 · 权利人 ＠tei.minae · 更新日期 2026年12月24日
