@@ -1,12 +1,12 @@
 スコラベル (Scholavelle) 取扱説明書
 ================================================
 
-トレンチコート・ジャンパースカート・吊りスカートの3スタイルをラジアルメニューで瞬時に切り替えられる、全13アバター対応・全26色の衣装セットです。
+トレンチコート・ジャンパースカート・吊りスカートの3スタイルをラジアルメニューで瞬時に切り替えられる、全15アバター対応・全26色の衣装セットです。
 小物オンオフ・8種のシルエット微調整に加え、撮影向けの降雪・前ぼけ・風（揺れボーン連動）・白い吐息ギミックも同梱しています。
 
 ■ 衣装を導入する
   1. VCCのVRChatアバター用Unity Projectに、Modular Avatar と lilToon を先に導入します。
-  2. 使用するアバターに対応した unitypackage をインポートします。
+  2. 対象アバターのZIPを展開し、part01 の .unitypackage を全項目インポートします。14〜26番の配色を使う場合は、読み込みとコンパイルが終わってから part02 を追加します。
   3. 下の「アバター別の設定」を確認し、素体側のヒール用シェイプキーや非表示パーツ（ウェンディの Clothes_chest、ミルティナの (Wear bra)Breasts_Cow = 0 等）を事前に設定します。
   4. Assets/M.T.P_/Scholavelle_（アバター名）/Prefabs/01_Obsidian.prefab をアバター直下に置きます。別の色を使う場合は、代わりに Prefabs/ColorVariants/ から希望の色を 1つだけ 選びます。
   5. 【任意・別Prefab】撮影用の雪・風・白い吐息ギミックを使う場合は、衣装Prefabとは別に Assets/M.T.P_/Scholavelle_（アバター名）/Prefabs/Scholavelle_PhotoSnow.prefab もアバター直下（衣装Prefabの中ではなく並べて）へ配置します。
@@ -142,6 +142,40 @@ GestureManagerはUnity内での動作確認用です。衣装を使用するた�
     ベレー帽には羽耳対策として SCR_Beret / SCR_BeretRibbon の Kaguya_hair が初期値 100 で適用されています。
     https://tei-minae.github.io/scholavelle-manual/#kaguya
 
+  [フィユエ / Fyuett]  MA Floor Adjuster -22.1 mm  |  MA Blendshape Sync  Beret_back
+    ベレー帽からリボンへ (SCR_Beret → SCR_BeretRibbon)
+    着せ替え用の Fyuett_Kisekae.prefab をHierarchyに置きます。ローファーを履く場合は、素体の Body_01 を選び、Skinned Mesh Renderer の BlendShapes で heel_01 を 70 にします。
+    Assets/M.T.P_/Scholavelle_Fyuett/Prefabs/ から 01_Obsidian.prefab または ColorVariants/ 内の1色を選び、フィユエの直下に置きます。
+    靴下の SCR_Socks は heel_01 を初期値の 100 のままにします。素体と靴下の値は自動連動しません。
+    「小物・オンオフ → ベレー帽耳出し」で調整します。0%では Fyuett_hair が100、50%で両方が0、100%で Beret_back が100になります。リボンチャームも連動します。2つのキーは同時に上げないでください。
+    フィユエ用 v2_part01 を導入し、Prefabs/Scholavelle_PhotoSnow.prefab を衣装と並べてフィユエの直下に置きます。「撮影雪 → 風を吹かせる」をONにして「風向き・強さ」を調整します。OFFにすると通常の髪揺れに戻ります。
+    同じUnityプロジェクトに別のアバター用の旧版も入れる場合は、共通の風設定が上書きされないよう、フィユエ用 v2_part01 を最後にインポートしてください。
+    https://tei-minae.github.io/scholavelle-manual/#fyuett
+
+  [マヨ（MAYO）のローファーと靴下]
+    MAYO_Kaihen.prefab の直下に衣装Prefabを1つ置きます。初めてマヨ版を使う場合は、ほかのアバター版を導入済みでも、マヨ用の part01 から導入してください。
+    ローファーを履くとき、ヒールの値を 70 にするのは素体だけです。衣装を追加したり、靴の表示を切り替えたりしても、下の値は自動で変わりません。
+    Unity の Hierarchy で、アバター直下の Body_2 と衣装 Prefab 内の SCR_Socks を順に選びます。Inspector の Skinned Mesh Renderer → BlendShapes で、それぞれ表の値を設定してください。靴の表示は衣装内の SCR_PlatformLoafers のチェックで切り替えます。
+
+    【着用時】
+    ローファー  SCR_PlatformLoafers  表示
+    素体  Body_2 / Heeled_Feet_Extreme = 70
+    靴下  SCR_Socks / Loafers_Fit = 100
+    靴下  SCR_Socks / Heeled_Feet_Extreme = 0
+
+    【脱いだ後（平足）】
+    ローファー  SCR_PlatformLoafers  非表示
+    素体  Body_2 / Heeled_Feet_Extreme = 0
+    靴下  SCR_Socks / Loafers_Fit = 0
+    靴下  SCR_Socks / Heeled_Feet_Extreme = 0
+
+    靴下にヒールを二重に適用しないでください
+    Loafers_Fit には、ヒールに合わせて足先を下げる変形が含まれています。靴下の Heeled_Feet_Extreme も 70 にすると、靴下が靴底からはみ出します。靴下側は常に 0 にし、このキーは MA Blendshape Sync の同期対象に加えないでください。
+    足の甲が靴から出るときは、素体 Body_2 の Heeled_Feet_Extreme が 70 になっているか確認してください。
+    素体と靴下の Heeled_Feet_Normal は、どちらも 0 にします。ローファー本体にはヒール用のシェイプキーはありません。靴下の丈（Short）を変えても設定は同じです。
+    純正ストッキングから履き替える場合は、MAYO_Stocking を非表示にします。素体 Body_2 では Stocking を 0 にし、名前が Shrink_ で始まるキーもすべて 0 に戻してください。
+    https://tei-minae.github.io/scholavelle-manual/#mayo
+
 ■ 専用ラジアルメニューを使う
   [着こなし / Style] コート / Coat (SCROutfitStyle = 0 / トグル): トレンチコートを羽織った基本スタイルに切り替えます（初期状態）。
   [着こなし / Style] ジャンスカ / Jumper (SCROutfitStyle = 1 / トグル): コートを脱ぎ、ジャンパースカート姿に切り替えます。バッグ位置も自動最適化されます。
@@ -182,14 +216,15 @@ GestureManagerはUnity内での動作確認用です。衣装を使用するた�
   3. これだけで Modular Avatar と同梱NDMFプラグイン（ScholavellePhotoWind）が自動組み込みを行い、スコラベル / Scholavelle → 撮影雪 が使えるようになります。
   - 粉雪・前ぼけ雪（Snowfall / Bokeh）: 雪を降らせる / Snowfall で繊細な粉雪を降らせ、さらに 前ぼけを追加 / Bokeh をONにするとポートレート撮影映えする手前ボケ雪を重ねられます。
   - 風ギミック（Wind / Wind Dir）: 風を吹かせる をONにし、風向き・強さ で左右・前後の向きと強さを調整します。スカートの裾、マフラー、ベレー帽のリボンやチャーム、胸リボン、デフォルトの髪がなびきます。雪を降らせているときは雪の軌道も変わります。
+  - フィユエの標準ツインテールには、フィユエ用 v2_part01 から撮影風が適用されます。
   - 白い吐息（Breath）: 白い吐息 / Breath をONにすると、約5秒ごとに口元（SCR_WhiteBreath）から白い息が広がり、少し上昇しながら消えます。風をONにすると、口元から離れるにつれて風下へ流れます。
   - 雪を降らせずに風と吐息を使うには、雪を降らせる / Snowfall をOFFのまま、風と白い吐息を両方ONにしてください。
-  - 【髪型を変更する場合のご注意】髪のなびきは、対応する全13アバターのデフォルトヘアに合わせて調整しています。別売りのヘアや、ボーン名・階層を変更した髪は動作保証の対象外です。髪がなびかない場合も、衣装・雪・白い吐息の風演出は引き続き使えます。
+  - 【髪型を変更する場合のご注意】髪のなびきは、対応する全15アバターのデフォルトヘアに合わせて調整しています。別売りのヘアや、ボーン名・階層を変更した髪は動作保証の対象外です。髪がなびかない場合も、衣装・雪・白い吐息の風演出は引き続き使えます。
   - 軽量化・オフライン時の注意: 撮影ギミックが不要な場合やアップロード容量・パフォーマンスを抑えたい場合は、Scholavelle_PhotoSnow Prefab を配置せず（またはEditorOnlyにして）アップロードしてください。衣装本体のみで問題なく動作します。
 
 ■ 床合わせ・揺れもの・ライティング設定
-  - MA Floor Adjuster（床位置の自動補正）: 厚底ローファーに合わせて、全13アバターの衣装Prefab内に MA_FloorAdjuster を事前配置済みです。足を地面にぴったり接地させ、床への沈み込みや浮きを防ぎます。他の靴や別ギミックの床補正と併用する場合は、衣装側の MA_FloorAdjuster を無効化してください。
-  - Anchor Override（光の当たり方統一）: 全13アバターの衣装ルートに MA Mesh Settings を設定し、各アバター素体のアンカーへ揃えています。ワールドのライトプローブ環境でも顔・体と衣装の明るさが自然に馴染みます。
+  - MA Floor Adjuster（床位置の自動補正）: 厚底ローファーに合わせて、全15アバターの衣装Prefab内に MA_FloorAdjuster を事前配置済みです。足を地面にぴったり接地させ、床への沈み込みや浮きを防ぎます。他の靴や別ギミックの床補正と併用する場合は、衣装側の MA_FloorAdjuster を無効化してください。
+  - Anchor Override（光の当たり方統一）: 全15アバターの衣装ルートに MA Mesh Settings を設定し、各アバター素体のアンカーへ揃えています。ワールドのライトプローブ環境でも顔・体と衣装の明るさが自然に馴染みます。
   - PhysBone（揺れもの設計）: スカート裾（12列のコライダー＋角度制限付き）・マフラー・ベレー帽リボン・チャーム・胸リボン・サッチェルバッグに合計 22本 の PhysBone を組み込んでいます。走行・しゃがみ時の貫通を抑えつつ自然な揺れを実現しています。
 
 ■ テクスチャ差し替え（ジャンスカ織り柄なし）
@@ -211,4 +246,4 @@ GestureManagerはUnity内での動作確認用です。衣装を使用するた�
 本商品の利用規約は、同梱の利用規約PDF（日本語・英語・韓国語・簡体字中国語、VN3ライセンス Ver.1.10 準拠）にて定めています。ご利用前に必ず同梱の規約PDF本文をご確認ください。
 
 権利者：＠tei.minae ／ お問い合わせ：fumfum00z2@gmail.com
-スコラベル (Scholavelle) 取扱説明書 · 権利者 ＠tei.minae · 更新日 2026年12月24日
+スコラベル (Scholavelle) 取扱説明書 · 権利者 ＠tei.minae · 更新日 2026年12月27日

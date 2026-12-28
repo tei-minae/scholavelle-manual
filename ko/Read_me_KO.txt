@@ -1,12 +1,12 @@
 스콜라벨 (Scholavelle) 사용설명서
 ================================================
 
-트렌치코트·점퍼스커트·멜빵스커트 3가지 스타일을 라디얼 메뉴로 즉시 전환할 수 있는 전 12아바타 대응·전 26색 의상 세트입니다.
+트렌치코트·점퍼스커트·멜빵스커트 3가지 스타일을 라디얼 메뉴로 즉시 전환할 수 있는 전 15개 아바타 대응·전 26색 의상 세트입니다.
 소품 ON/OFF 및 8종 실루엣 미세 조정 기능과 함께, 촬영용 눈 내림·전경 보케·바람(흔들림 본 연동)·하얀 입김 기믹을 동봉하고 있습니다.
 
 ■ 의상 도입하기
   1. VCC의 VRChat 아바타용 Unity 프로젝트에 Modular Avatar와 lilToon을 먼저 설치합니다.
-  2. 사용하는 아바타에 대응하는 unitypackage를 임포트합니다.
+  2. 해당 아바타의 ZIP 파일을 각각 풀고 part01의 .unitypackage를 열어 모든 항목을 임포트하세요. 14~26번 색상을 사용하려면 임포트와 컴파일이 끝난 후 part02를 추가하세요.
   3. 아래 「아바타별 설정」을 확인하여 소체의 힐 셰이프키 및 비표시 파츠(웬디의 Clothes_chest, 밀티나의 (Wear bra)Breasts_Cow = 0 등)를 사전에 설정합니다.
   4. Assets/M.T.P_/Scholavelle_(아바타명)/Prefabs/01_Obsidian.prefab을 아바타 바로 아래에 배치합니다. 다른 색상을 사용하려면 대신 Prefabs/ColorVariants/에서 원하는 프리팹을 하나만 선택하세요.
   5. [선택·별도 Prefab] 촬영용 눈·바람·하얀 입김 기믹을 사용할 경우, 의상 Prefab과 별도로 Assets/M.T.P_/Scholavelle_(아바타명)/Prefabs/Scholavelle_PhotoSnow.prefab 도 아바타 바로 아래(의상 Prefab 내부가 아닌 나란히)에 추가 배치합니다.
@@ -141,6 +141,40 @@ GestureManager는 Unity 내부 동작 확인용 도구이며 필수 구성요소
     Assets/M.T.P_/Scholavelle_Kaguya/Prefabs/에서 의상 1색(및 선택 사항 Scholavelle_PhotoSnow.prefab)을 아바타 바로 아래에 배치하세요.
     https://tei-minae.github.io/scholavelle-manual/ko/#kaguya
 
+  [Fyuett]  MA Floor Adjuster -22.1 mm  |  MA Blendshape Sync  Beret_back
+    베레모에서 리본으로 연동 (SCR_Beret → SCR_BeretRibbon)
+    Hierarchy에 Fyuett_Kisekae.prefab을 배치하세요. 로퍼를 신기려면 소체의 Body_01을 선택하고 Skinned Mesh Renderer → BlendShapes에서 heel_01을 70으로 설정하세요.
+    Assets/M.T.P_/Scholavelle_Fyuett/Prefabs/ 안의 01_Obsidian.prefab 또는 ColorVariants/에서 한 가지 색상을 선택해 아바타 바로 아래에 배치하세요.
+    양말 SCR_Socks의 heel_01은 기본값 100을 유지하세요. 소체와 양말의 값은 자동으로 연동되지 않습니다.
+    Items → Beret Back을 사용하세요. 0%에서는 Fyuett_hair가 100이고, 50%에서는 두 키가 모두 0이 됩니다. 100%에서는 Beret_back이 100이 됩니다. 리본 참도 함께 움직입니다. 두 키를 동시에 올리지 마세요.
+    Fyuett용 v2_part01을 설치하고 Prefabs/Scholavelle_PhotoSnow.prefab을 아바타 바로 아래에 의상과 나란히 배치하세요. Photo Snow → Wind를 켜고 Wind Dir에서 방향과 강도를 조절하세요. Wind를 끄면 원래의 머리카락 움직임으로 돌아갑니다.
+    같은 프로젝트에 다른 아바타용 이전 패키지도 설치한다면 공통 바람 설정이 덮어써지지 않도록 Fyuett용 v2_part01을 마지막에 임포트하세요.
+    https://tei-minae.github.io/scholavelle-manual/ko/#fyuett
+
+  [마요(MAYO) 로퍼와 양말 설정]
+    MAYO_Kaihen.prefab 바로 아래에 의상 프리팹을 하나만 배치하세요. 다른 아바타용 의상을 이미 설치했더라도 MAYO용 part01부터 설치하세요.
+    로퍼를 신을 때는 바디에만 힐 각도를 설정하세요. 의상을 추가하거나 신발을 표시 또는 숨겨도 셰이프키 값은 자동으로 바뀌지 않습니다.
+    Unity Hierarchy에서 아바타 바로 아래의 Body_2와 의상 Prefab 안의 SCR_Socks를 차례로 선택하세요. Inspector의 Skinned Mesh Renderer → BlendShapes에서 아래 값을 설정하세요. 신발은 의상 안의 SCR_PlatformLoafers 체크박스로 표시하거나 숨길 수 있습니다.
+
+    【로퍼 착용】
+    로퍼  SCR_PlatformLoafers  표시
+    바디  Body_2 / Heeled_Feet_Extreme = 70
+    양말  SCR_Socks / Loafers_Fit = 100
+    양말  SCR_Socks / Heeled_Feet_Extreme = 0
+
+    【로퍼를 벗고 발을 편 상태】
+    로퍼  SCR_PlatformLoafers  숨김
+    바디  Body_2 / Heeled_Feet_Extreme = 0
+    양말  SCR_Socks / Loafers_Fit = 0
+    양말  SCR_Socks / Heeled_Feet_Extreme = 0
+
+    양말에 힐 각도를 두 번 적용하지 마세요
+    Loafers_Fit에는 로퍼에 맞춰 발끝을 내리는 변형이 이미 포함되어 있습니다. 양말의 Heeled_Feet_Extreme까지 70으로 설정하면 양말이 신발 밑창을 뚫고 나옵니다. 양말에서는 이 값을 항상 0으로 유지하고 MA Blendshape Sync로 바디와 동기화하지 마세요.
+    발등이 신발 위로 튀어나오면 Body_2의 Heeled_Feet_Extreme이 70인지 확인하세요.
+    바디와 양말의 Heeled_Feet_Normal은 모두 0으로 설정하세요. 로퍼 자체에는 힐용 블렌드셰이프가 없습니다. 양말 길이(Short)를 바꿔도 설정은 같습니다.
+    기본 스타킹에서 갈아신을 때는 MAYO_Stocking을 숨기고 Body_2의 Stocking과 Shrink_로 시작하는 모든 키를 0으로 되돌리세요.
+    https://tei-minae.github.io/scholavelle-manual/ko/#mayo
+
 ■ 전용 라디얼 메뉴 사용하기
   [着こなし / Style] コート / Coat (SCROutfitStyle = 0 / 토글): 트렌치코트를 착용한 기본 스타일로 전환합니다(초기 상태).
   [着こなし / Style] ジャンスカ / Jumper (SCROutfitStyle = 1 / 토글): 코트를 벗고 점퍼스커트 스타일로 전환합니다. 가방 위치도 자동 최적화됩니다.
@@ -171,12 +205,13 @@ GestureManager는 Unity 내부 동작 확인용 도구이며 필수 구성요소
   3. Modular Avatar와 동봉 NDMF 플러그인(ScholavellePhotoWind)이 자동으로 통합하여 スコラベル / Scholavelle → 撮影雪 메뉴를 사용할 수 있게 됩니다.
   - 가루눈·전경 보케(Snowfall / Bokeh): 雪を降らせる / Snowfall로 섬세한 가루눈을 내리고, 前ぼけを追加 / Bokeh를 켜면 인물 촬영에 어울리는 전경 보케 눈을 겹칠 수 있습니다.
   - 바람 기믹(Wind / Wind Dir): 風を吹かせる를 ON하고 風向き・強さ(2축 퍼펫)를 조작하면 눈의 궤적뿐 아니라 스커트 자락·머플러·베레모 리본/참·가슴 리본·헤어 PhysBone까지 바람 방향에 맞춰 함께 흩날립니다.
+  - Fyuett의 기본 트윈테일은 Fyuett용 v2_part01부터 촬영용 바람에 반응합니다.
   - 하얀 입김(Breath): 白い吐息 / Breath를 ON하면 입가 부근(SCR_WhiteBreath)에서 부드러운 하얀 입김 파티클이 주기적으로 피어오릅니다.
   - 경량화 및 미사용 시 안내: 촬영 기믹이 필요 없거나 업로드 용량·성능을 절약하고 싶을 때는 Scholavelle_PhotoSnow Prefab을 배치하지 않고(또는 EditorOnly 처리) 업로드해 주세요. 의상 본체만으로도 정상 작동합니다.
 
 ■ 바닥 보정·물리(PhysBone)·광원 설정
-  - MA Floor Adjuster (바닥 높이 자동 보정): 통굽 로퍼 높이에 맞춰 전 12아바타 의상 Prefab에 MA_FloorAdjuster가 기본 배치되어 있습니다. 발이 바닥에 파묻히거나 뜨는 현상을 방지합니다. 다른 신발·기믹의 바닥 보정과 충돌할 경우 의상 측 MA_FloorAdjuster를 비활성화해 주세요.
-  - Anchor Override (광원 통일): 전 12아바타 의상 루트에 MA Mesh Settings를 설정해 각 아바타 소체의 앵커로 통일했습니다. 라이트 프로브 환경에서도 얼굴·몸과 의상의 밝기가 자연스럽게 어우러집니다.
+  - MA Floor Adjuster (바닥 높이 자동 보정): 통굽 로퍼 높이에 맞춰 전 15개 아바타 의상 Prefab에 MA_FloorAdjuster가 기본 배치되어 있습니다. 발이 바닥에 파묻히거나 뜨는 현상을 방지합니다. 다른 신발·기믹의 바닥 보정과 충돌할 경우 의상 측 MA_FloorAdjuster를 비활성화해 주세요.
+  - Anchor Override (광원 통일): 전 15개 아바타 의상 루트에 MA Mesh Settings를 설정해 각 아바타 소체의 앵커로 통일했습니다. 라이트 프로브 환경에서도 얼굴·몸과 의상의 밝기가 자연스럽게 어우러집니다.
   - PhysBone (흔들림 설정): 스커트 자락(12열 콜라이더 및 각도 제한 적용)·머플러·베레모 리본·참·가슴 리본·사첼백에 총 22개의 PhysBone을 구성했습니다. 달리기·앉기 시 관통을 억제하면서 자연스럽게 흔들립니다.
 
 ■ 텍스처 교체 (점퍼스커트 무늬 없음)
@@ -198,4 +233,4 @@ GestureManager는 Unity 내부 동작 확인용 도구이며 필수 구성요소
 본 상품의 이용약관은 동봉된 이용약관 PDF(일본어·영어·한국어·간체 중국어, VN3 라이선스 Ver.1.10 준거)에 규정되어 있습니다. 이용 전 반드시 동봉된 약관 PDF 전문을 확인해 주세요.
 
 권리자: ＠tei.minae / 문의처: fumfum00z2@gmail.com
-스콜라벨 (Scholavelle) 사용설명서 · 권리자 ＠tei.minae · 업데이트 2026년 12월 22일
+스콜라벨 (Scholavelle) 사용설명서 · 권리자 ＠tei.minae · 업데이트 2026년 12월 27일

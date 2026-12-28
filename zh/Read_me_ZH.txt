@@ -1,12 +1,12 @@
 Scholavelle 使用说明书
 ================================================
 
-支持全12款模型、共26种配色，可通过轮盘菜单一键切换风衣、背心裙（连衣背带裙）、吊带裙三种穿搭风格。
+支持全15款模型、共26种配色，可通过轮盘菜单一键切换风衣、背心裙（连衣背带裙）、吊带裙三种穿搭风格。
 除饰品开关与8项版型微调外，还附带适合摄影的降雪、前景虚化雪、风力（联动骨骼摆动）与白色哈气机关。
 
 ■ 导入服装
   1. 在 VCC 的 VRChat 模型 Unity 工程中，先安装 Modular Avatar 与 lilToon。
-  2. 导入与您使用的模型对应的 unitypackage。
+  2. 分别解压对应模型的 ZIP 文件，打开 part01 中的 .unitypackage 并导入全部内容。如需 14–26 号配色，请等待导入和编译完成后再导入 part02。
   3. 查看下方「各模型设置」，提前调整素体的高跟形态键或隐藏指定部件（如 Wendy 的 Clothes_chest、Milltina 的 (Wear bra)Breasts_Cow = 0 等）。
   4. 将 Assets/M.T.P_/Scholavelle_（模型名）/Prefabs/01_Obsidian.prefab 放在模型根节点下。若要使用其他配色，可从 Prefabs/ColorVariants/ 中选择对应的 Prefab 替换它。一次只放置一种配色。
   5. 【可选·独立 Prefab】如需使用摄影用降雪、风力与白色哈气机关，需在服装 Prefab 之外，额外将 Assets/M.T.P_/Scholavelle_（模型名）/Prefabs/Scholavelle_PhotoSnow.prefab 并列放置到模型根节点下方（不要放进服装 Prefab 内部）。
@@ -141,6 +141,40 @@ Scholavelle 共有 26 种配色。请在各模型的 Prefabs 文件夹内查看 
     请从 Assets/M.T.P_/Scholavelle_Kaguya/Prefabs/ 选择 1 个颜色 Prefab（以及可选的 Scholavelle_PhotoSnow.prefab）放到素体直属层级下。
     https://tei-minae.github.io/scholavelle-manual/zh/#kaguya
 
+  [Fyuett]  MA Floor Adjuster -22.1 mm  |  MA Blendshape Sync  Beret_back
+    贝雷帽带动蝴蝶结 (SCR_Beret → SCR_BeretRibbon)
+    将 Fyuett_Kisekae.prefab 放入 Hierarchy。穿乐福鞋时，选中素体的 Body_01，在 Skinned Mesh Renderer → BlendShapes 中将 heel_01 设为 70。
+    在 Assets/M.T.P_/Scholavelle_Fyuett/Prefabs/ 下选择 01_Obsidian.prefab 或 ColorVariants/ 内的一种配色，将一个服装预制体直接放在模型根节点下。
+    袜子 SCR_Socks 的 heel_01 保持默认值 100。素体和袜子的数值不会自动同步。
+    在 Items → Beret Back 中调节。0% 时 Fyuett_hair 为 100，50% 时两项都为 0，100% 时 Beret_back 为 100。蝴蝶结挂饰会随帽子移动。请勿同时调高这两个形态键。
+    安装 Fyuett 的 v2_part01，将 Prefabs/Scholavelle_PhotoSnow.prefab 放在模型根节点下，与服装同级。开启 Photo Snow → Wind，通过 Wind Dir 调节方向和强度。关闭 Wind 后，头发恢复原本的摆动。
+    如果在同一项目中还要安装其他模型的旧版服装包，请最后导入 Fyuett 的 v2_part01，以免覆盖共用的风力设置。
+    https://tei-minae.github.io/scholavelle-manual/zh/#fyuett
+
+  [MAYO 乐福鞋和袜子设置]
+    将一个服装预制体直接放在 MAYO_Kaihen.prefab 下。即使已安装其他模型的服装，也请先导入 MAYO 的 part01。
+    穿乐福鞋时，只给素体设置高跟脚型。添加服装或切换鞋子的显示状态时，形态键的数值不会自动改变。
+    在 Unity 的 Hierarchy 中，依次选中角色根节点下的 Body_2 和服装 Prefab 内的 SCR_Socks。在 Inspector 中展开 Skinned Mesh Renderer → BlendShapes，按下表设置数值。勾选或取消勾选服装内的 SCR_PlatformLoafers 即可显示或隐藏鞋子。
+
+    【穿鞋时】
+    乐福鞋  SCR_PlatformLoafers  显示
+    素体  Body_2 / Heeled_Feet_Extreme = 70
+    袜子  SCR_Socks / Loafers_Fit = 100
+    袜子  SCR_Socks / Heeled_Feet_Extreme = 0
+
+    【脱鞋并恢复平足时】
+    乐福鞋  SCR_PlatformLoafers  隐藏
+    素体  Body_2 / Heeled_Feet_Extreme = 0
+    袜子  SCR_Socks / Loafers_Fit = 0
+    袜子  SCR_Socks / Heeled_Feet_Extreme = 0
+
+    请勿对袜子重复应用高跟脚型
+    Loafers_Fit 已经包含为适配乐福鞋而下压脚尖的变形。如果再把袜子的 Heeled_Feet_Extreme 设为 70，袜子就会穿出鞋底。袜子上的该值应始终保持为 0，请勿通过 MA Blendshape Sync 将它与素体同步。
+    如果脚背穿出鞋面，请确认素体 Body_2 的 Heeled_Feet_Extreme 已设为 70。
+    素体和袜子的 Heeled_Feet_Normal 均设为 0。乐福鞋本身没有高跟鞋形态键。调整袜长（Short）时也使用相同的设置。
+    如果之前穿的是原装长袜，请隐藏 MAYO_Stocking，并将 Body_2 的 Stocking 和所有以 Shrink_ 开头的形态键重置为 0。
+    https://tei-minae.github.io/scholavelle-manual/zh/#mayo
+
 ■ 使用专用轮盘菜单
   [着こなし / Style] コート / Coat (SCROutfitStyle = 0 / 开关): 切换为身穿风衣的默认造型。
   [着こなし / Style] ジャンスカ / Jumper (SCROutfitStyle = 1 / 开关): 脱下风衣切换为背心裙造型，背包位置也会自动适配。
@@ -171,12 +205,13 @@ Scholavelle 共有 26 种配色。请在各模型的 Prefabs 文件夹内查看 
   3. Modular Avatar 与附带的 NDMF 插件（ScholavellePhotoWind）会自动构建菜单与动画，添加 スコラベル / Scholavelle → 撮影雪。
   - 细雪与前景虚化雪（Snowfall / Bokeh）: 开启 雪を降らせる / Snowfall 即可飘落细腻粉雪；再开启 前ぼけを追加 / Bokeh 可叠加富有镜头感的前景虚化雪花。
   - 联动风力机关（Wind / Wind Dir）: 开启 風を吹かせる 并操作 風向き・強さ（双轴控制），不仅会改变雪花飘落方向，还会同步吹动裙摆、围巾、贝雷帽蝴蝶结/挂饰、领结及头发 PhysBone。
+  - 从 Fyuett 的 v2_part01 开始，默认双马尾可随拍摄用风摆动。
   - 白色哈气（Breath）: 开启 白い吐息 / Breath 后，口鼻附近（SCR_WhiteBreath）会周期性飘出柔和的白色冬日哈气。
   - 轻量化提示: 如不需要摄影特效或希望减小上传体积，可不放置（或设为 EditorOnly）Scholavelle_PhotoSnow Prefab，服装本体可独立正常运行。
 
 ■ 地面校准·物理（PhysBone）·光照设置
-  - MA Floor Adjuster（地面高度自动校准）: 已根据厚底乐福鞋高度为全12款模型的服装 Prefab 预设 MA_FloorAdjuster，防止双脚陷入地面或悬空。如与其他鞋履/地面校准机关同时使用，可禁用服装内的 MA_FloorAdjuster。
-  - Anchor Override（光照统一）: 全12款模型的服装根节点均已配置 MA Mesh Settings，与素体共享光照锚点，确保在不同世界的 Light Probe 环境下肤色与服装明暗自然协调。
+  - MA Floor Adjuster（地面高度自动校准）: 已根据厚底乐福鞋高度为全15款模型的服装 Prefab 预设 MA_FloorAdjuster，防止双脚陷入地面或悬空。如与其他鞋履/地面校准机关同时使用，可禁用服装内的 MA_FloorAdjuster。
+  - Anchor Override（光照统一）: 全15款模型的服装根节点均已配置 MA Mesh Settings，与素体共享光照锚点，确保在不同世界的 Light Probe 环境下肤色与服装明暗自然协调。
   - PhysBone（物理摆动设置）: 裙摆（12列碰撞体与角度限制）、围巾、贝雷帽蝴蝶结、挂饰、领结与斜挎包共配置 22 组 PhysBone，兼顾自然飘逸与跑动/下蹲防穿模。
 
 ■ 替换贴图（无织纹背心裙）
@@ -198,4 +233,4 @@ Scholavelle 共有 26 种配色。请在各模型的 Prefabs 文件夹内查看 
 本商品的使用条款详见随附的使用条款 PDF（日语、英语、韩语、简体中文，基于 VN3 许可协议 Ver. 1.10），使用前请务必阅读 PDF 全文（以日文原文为准）。
 
 权利人：＠tei.minae ／ 联系方式：fumfum00z2@gmail.com
-Scholavelle 使用说明书 · 权利人 ＠tei.minae · 更新日期 2026年12月24日
+Scholavelle 使用说明书 · 权利人 ＠tei.minae · 更新日期 2026年12月27日

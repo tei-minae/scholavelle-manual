@@ -1,12 +1,12 @@
 Scholavelle User Guide
 ================================================
 
-A 26-color outfit set supporting 13 avatars, letting you switch seamlessly between Trench Coat, Jumper Skirt, and Suspender Skirt styles via the radial menu.
+A 26-color outfit set supporting 15 avatars, letting you switch seamlessly between Trench Coat, Jumper Skirt, and Suspender Skirt styles via the radial menu.
 Includes accessory toggles, 8 silhouette fine-tuning sliders, plus photography gimmicks: Snowfall, Foreground Bokeh, Wind (PhysBone-linked), and White Breath.
 
 ■ Installing the Outfit
   1. Install Modular Avatar and lilToon into your VCC VRChat Avatar Unity project first.
-  2. Import the unitypackage matching your avatar.
+  2. Extract the ZIPs for your avatar and import all items in the part01 .unitypackage. For colors 14–26, wait for Unity to finish importing and compiling, then import part02.
   3. Check Per-Avatar Settings below and configure any required body heel blendshapes or hidden meshes (e.g., Wendy's Clothes_chest, Milltina's (Wear bra)Breasts_Cow = 0).
   4. Place Assets/M.T.P_/Scholavelle_<Avatar>/Prefabs/01_Obsidian.prefab directly under your avatar root. For another color, choose a prefab from Prefabs/ColorVariants/ instead. Use one color at a time.
   5. [Optional Separate Prefab] If you want the photography snow, wind, and white breath gimmicks, also drop Assets/M.T.P_/Scholavelle_<Avatar>/Prefabs/Scholavelle_PhotoSnow.prefab directly under your avatar root (side-by-side, not nested inside the outfit prefab).
@@ -142,6 +142,40 @@ Socks are matched to each palette using White or three Black shades (Deep / Char
     Kaguya_hair is set to 100 by default on SCR_Beret / SCR_BeretRibbon to clear the feathered ears.
     https://tei-minae.github.io/scholavelle-manual/en/#kaguya
 
+  [Fyuett]  MA Floor Adjuster -22.1 mm  |  MA Blendshape Sync  Beret_back
+    Beret to ribbon (SCR_Beret → SCR_BeretRibbon)
+    Place Fyuett_Kisekae.prefab in the Hierarchy. For the loafers, select Body_01 and open Skinned Mesh Renderer → BlendShapes. Set heel_01 to 70.
+    In Assets/M.T.P_/Scholavelle_Fyuett/Prefabs/, choose 01_Obsidian.prefab or one color from ColorVariants/. Place it directly under the avatar root.
+    On SCR_Socks, leave heel_01 at its default of 100. The body and sock values are independent.
+    Use Items → Beret Back. At 0%, Fyuett_hair is 100. Both keys reach 0 at 50%. At 100%, Beret_back reaches 100. The ribbon charm follows the beret. Keep only one of these keys active at a time.
+    Install Fyuett v2_part01 and place Prefabs/Scholavelle_PhotoSnow.prefab next to the outfit under the avatar root. Turn on Photo Snow → Wind and use Wind Dir to adjust direction and strength. Turn Wind off to restore normal hair motion.
+    If you also install an older package for another avatar in the same project, import Fyuett v2_part01 last to keep the updated wind settings.
+    https://tei-minae.github.io/scholavelle-manual/en/#fyuett
+
+  [MAYO loafers and socks]
+    Place one outfit prefab directly under MAYO_Kaihen.prefab. Start with MAYO part01 even if you already use Scholavelle on another avatar.
+    When wearing the loafers, apply the heel pose only to the body. Adding the outfit or toggling the shoes does not change the shape keys automatically.
+    In the Unity Hierarchy, select Body_2 under the avatar and SCR_Socks under the outfit prefab in turn. In the Inspector, open Skinned Mesh Renderer → BlendShapes and enter the values below. Use the checkbox on SCR_PlatformLoafers in the outfit to show or hide the shoes.
+
+    Loafers on
+    Loafers  SCR_PlatformLoafers  Show
+    Body  Body_2 / Heeled_Feet_Extreme = 70
+    Socks  SCR_Socks / Loafers_Fit = 100
+    Socks  SCR_Socks / Heeled_Feet_Extreme = 0
+
+    Loafers off, feet flat
+    Loafers  SCR_PlatformLoafers  Hide
+    Body  Body_2 / Heeled_Feet_Extreme = 0
+    Socks  SCR_Socks / Loafers_Fit = 0
+    Socks  SCR_Socks / Heeled_Feet_Extreme = 0
+
+    Avoid applying the heel pose twice to the socks
+    Loafers_Fit already lowers the toes to fit the loafers. Setting Heeled_Feet_Extreme to 70 on the socks as well pushes them through the soles. Keep this key at 0 on the socks and leave it out of MA Blendshape Sync.
+    If the top of the foot pokes through the shoe, check that Heeled_Feet_Extreme on Body_2 is set to 70.
+    Keep Heeled_Feet_Normal at 0 on both the body and the socks. The loafers have no heel blendshapes. Use the same settings for both sock lengths (Short).
+    If you are switching from the original stockings, hide MAYO_Stocking. On Body_2, reset Stocking and all keys starting with Shrink_ to 0.
+    https://tei-minae.github.io/scholavelle-manual/en/#mayo
+
 ■ Using the Radial Menu
   [着こなし / Style] コート / Coat (SCROutfitStyle = 0 / Toggle): Default full Trench Coat style.
   [着こなし / Style] ジャンスカ / Jumper (SCROutfitStyle = 1 / Toggle): Removes the trench coat for the Jumper Skirt look (bag strap position adjusts automatically).
@@ -162,6 +196,7 @@ Socks are matched to each palette using White or three Black shades (Deep / Char
   [撮影雪 (Photo Snow)] 前ぼけを追加 / Bokeh (SKR_PhotoSnow_Bokeh / Toggle): Adds soft foreground bokeh snow particles for portrait photography.
   [撮影雪 (Photo Snow)] 風を吹かせる (Wind) (SCR_PhotoWind_On / Toggle): Enables wind affecting snow particles as well as outfit & hair PhysBones.
   [撮影雪 (Photo Snow)] 風向き・強さ (Wind Dir) (SCR_PhotoWind_X / Z / 2-Axis Puppet): Controls horizontal/forward wind direction and strength.
+  - Photo Wind supports Fyuett’s default twin tails starting with Fyuett v2_part01.
   [撮影雪 (Photo Snow)] 白い吐息 / Breath (SCR_Breath_On / Toggle): Emits soft winter white breath particles near the mouth.
 Style, Items, and Adjust parameters are Saved across worlds. Snow, Wind, and White Breath are photography effects and reset automatically (Saved=OFF).
 
@@ -176,7 +211,7 @@ Style, Items, and Adjust parameters are Saved across worlds. Snow, Wind, and Whi
   - Optimization Tip: If you do not need photography effects or want a lighter upload, simply omit (or mark EditorOnly) the Scholavelle_PhotoSnow prefab. The outfit works completely standalone.
 
 ■ Floor Alignment, Physics & Lighting
-  - MA Floor Adjuster: Each of the 12 avatar prefabs includes a calibrated MA_FloorAdjuster matching the platform loafer sole height so feet sit cleanly on the floor. Disable MA_FloorAdjuster if combining with another floor-adjustment gimmick.
+  - MA Floor Adjuster: Each of the 15 avatar prefabs includes a calibrated MA_FloorAdjuster matching the platform loafer sole height so feet sit cleanly on the floor. Disable MA_FloorAdjuster if combining with another floor-adjustment gimmick.
   - Anchor Override (Unified Lighting): MA Mesh Settings is pre-configured on the outfit root to share the avatar body's probe anchor, keeping skin and clothing brightness consistent under world lighting.
   - PhysBone Setup: 22 PhysBones are tuned across the skirt hem (12 chains with colliders and angle limits), scarf, beret ribbon, charm, neck ribbon, and satchel bag to balance natural sway with minimal clipping while running or crouching.
 
@@ -199,4 +234,4 @@ The package includes optional weave-free (solid) Jumper Skirt BaseColor textures
 Full terms are provided in the bundled Terms of Use PDFs (Japanese, English, Korean, Simplified Chinese — based on VN3 License Ver. 1.10). Please be sure to read the full PDF before use. The Japanese original governs.
 
 Rights Holder: ＠tei.minae / Contact: fumfum00z2@gmail.com
-Scholavelle User Guide · Rights Holder ＠tei.minae · Updated December 22, 2026
+Scholavelle User Guide · Rights Holder ＠tei.minae · Updated December 27, 2026
